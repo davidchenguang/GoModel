@@ -201,7 +201,6 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    font-weight: 600;
   }
 
 

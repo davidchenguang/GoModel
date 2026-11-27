@@ -793,14 +793,19 @@
     border-radius: var(--radius-control);
   }
 
+  /* Arco Switch metrics (measured from .arco-switch / .arco-switch-dot):
+     40×24 track, 16px thumb with a 4px inset, travel 16px. The ON hue stays
+     the prompt-cache purple instead of --primary: the switch is a per-feature
+     filter for cached prompts, and the chart legend next to it already uses
+     the same hue (DESIGN.md §7 #13). */
   .conversation-cache-switch {
     position: relative;
-    width: 28px;
-    height: 16px;
+    width: 40px;
+    height: 24px;
     flex: 0 0 auto;
     border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--text-muted) 30%, var(--border));
-    transition: background-color 150ms ease;
+    background: var(--switch-track);
+    transition: background-color 0.2s cubic-bezier(0.34, 0.69, 0.1, 1);
   }
 
   .conversation-cache-switch.is-active {
@@ -809,18 +814,17 @@
 
   .conversation-cache-switch-thumb {
     position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 12px;
-    height: 12px;
+    top: 4px;
+    left: 4px;
+    width: 16px;
+    height: 16px;
     border-radius: var(--radius-circle);
     background: var(--switch-thumb);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
-    transition: transform 150ms ease;
+    transition: all 0.2s cubic-bezier(0.34, 0.69, 0.1, 1);
   }
 
   .conversation-cache-switch.is-active .conversation-cache-switch-thumb {
-    transform: translateX(12px);
+    transform: translateX(16px);
   }
 
   .conversation-cache-estimate {

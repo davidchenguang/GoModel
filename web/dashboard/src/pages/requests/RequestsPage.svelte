@@ -223,7 +223,6 @@
 
 
   .request-log-group-checkbox input {
-    accent-color: var(--accent);
     cursor: pointer;
   }
 /* Request Log Section */

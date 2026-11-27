@@ -436,7 +436,6 @@
 
 
   .vm-option-checkbox input {
-    accent-color: var(--accent);
     cursor: pointer;
   }
 

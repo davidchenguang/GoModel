@@ -77,7 +77,7 @@
   color: var(--text);
   font-size: 12px;
   font-family: inherit;
-  font-weight: 600;
+  font-weight: 400;
   cursor: pointer;
   transition:
     background-color 0.18s ease,
@@ -105,35 +105,37 @@
 .provider-status-toggle-track {
   position: relative;
 
-  width: 34px;
-  height: 20px;
+  /* Arco Switch metrics (measured from .arco-switch / .arco-switch-dot):
+     40×24 track, 16px thumb with a 4px inset, travel 16px, OFF track in
+     fill-4, ON track in primary-6, and Arco's own easing curve. */
+  width: 40px;
+  height: 24px;
   border-radius: var(--radius-pill);
 
-  background: color-mix(in srgb, var(--text-muted) 35%, var(--border));
-  transition: background-color 0.2s ease;
+  background: var(--switch-track);
+  transition: background-color 0.2s cubic-bezier(0.34, 0.69, 0.1, 1);
   flex-shrink: 0;
 }
 
 .provider-status-toggle-track.is-active {
-  background: color-mix(in srgb, var(--accent) 82%, var(--bg-surface));
+  background: var(--primary);
 }
 
 .provider-status-toggle-thumb {
   position: absolute;
 
-  top: 2px;
-  left: 2px;
+  top: 4px;
+  left: 4px;
   width: 16px;
 
   height: 16px;
   border-radius: var(--radius-circle);
   background: var(--switch-thumb);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
-  transition: transform 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.34, 0.69, 0.1, 1);
 }
 
 .provider-status-toggle-track.is-active .provider-status-toggle-thumb {
-  transform: translateX(14px);
+  transform: translateX(16px);
 }
 
 .provider-status-grid {

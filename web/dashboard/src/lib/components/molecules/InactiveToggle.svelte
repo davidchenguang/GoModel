@@ -29,10 +29,9 @@
     white-space: nowrap;
   }
 
+  /* The box itself is the shared Arco checkbox (forms.css): 14×14, 2px
+     border, primary fill when checked. Only the label layout is local. */
   .inactive-toggle input {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--accent);
     cursor: pointer;
   }
 </style>

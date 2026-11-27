@@ -161,6 +161,11 @@
   /* Toggle knobs stay light in both themes: they are physical affordances,
      not text, so they must not follow the fill/text contrast token. */
   --switch-thumb: #ffffff;
+  /* The OFF track of every switch. Arco paints it with fill-4
+     (.arco-switch { background-color: var(--color-fill-4) }); the dark
+     theme's fill-4 is a translucent white over the page, so it is spelled
+     out rather than aliased to the neutral ramp. */
+  --switch-track: rgba(255, 255, 255, 0.16);
   /* Disabled controls: one opacity for the whole app, so "disabled" looks the
      same on a button, a table row action, and a select. WCAG exempts
      disabled controls from the contrast requirement. */
@@ -346,6 +351,8 @@
      categorical channel has to sit two levels darker to carry text. */
   --category-1: var(--cyan-9);
   --switch-thumb: #ffffff;
+  /* Arco's fill-4 (#C9CDD4) — the OFF track of every switch. */
+  --switch-track: var(--neutral-4);
   --disabled-opacity: 0.45;
   /* Light slices are pale, so their labels are dark. */
   --meter-label: #17171a;

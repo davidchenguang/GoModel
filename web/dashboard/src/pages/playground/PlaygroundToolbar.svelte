@@ -214,7 +214,7 @@
 
 
   .playground-stream-toggle input {
-    accent-color: var(--accent);
+    cursor: pointer;
   }
 
 

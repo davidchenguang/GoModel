@@ -267,7 +267,10 @@ Arco 的 tag / alert 规则是 **level-1 做底 + 高等级做字**，而不是�
 
 | 组件 | 现状 | 目标 | 阶段 |
 |---|---|---|---|
-| 按钮 | ✅ `padding 6px 16px` / 13px / 圆角 6px / 带辉光阴影 → 高 **32px** / `padding 0 15px` / **14px** / 圆角 **2px** / 无阴影 / `transition: all .1s cubic-bezier(0,0,1,1)` | — | P1 已完成 |
+| 按钮 | ✅ `padding 6px 16px` / 13px / 圆角 6px / 带辉光阴影 / 字重 600 / 填充按钮带彩色描边 → 高 **32px** / `padding 0 15px` / **14px** / 圆角 **2px** / 字重 **400** / 填充按钮描边 **transparent** / 无阴影 / `transition: all .1s cubic-bezier(0,0,1,1)` / `line-height 22px` | — | P1 / P5 已完成 |
+| 复选框 | ✅ 原生 `<input type=checkbox>`，各组件自带 `accent-color`，16px | **Arco Checkbox**：**14×14** / 2px fill-3 边框 / 圆角 **2px** / bg-2 底 / 悬停 fill-4 边框 / 勾选与半选 primary-6 实心 + 白勾 | P5 已完成 |
+| 开关 | ✅ 自绘轨道 34×18（绿）/ 28×16，旋钮带投影 | **Arco Switch**：轨道 **40×24** / 旋钮 **16px**、内缩 **4px**、行程 **16px** / 关 **fill-4** / 开 **primary-6** / 缓动 `cubic-bezier(.34,.69,.1,1)` / 旋钮无投影 | P5 已完成 |
+| 提示条 | ✅ 成功 / 失败各一套彩色底 + 彩色描边 | **Arco Message**：中性浮层底（bg-popup）+ neutral-3 描边 + 正文色文字，**仅图标带状态色** | P5 已完成 |
 | 输入框 | ✅ 尺寸 / 圆角 / 14px 已达标（`forms.css`、`tables.css`、选择器、日期与弹窗输入）；焦点环已覆盖输入类 | — | P1 / P2 已完成 |
 | 表格单元格 | ✅ `padding: 9px var(--space-cell)`（水平 16px） | — | P1 已完成 |
 | 表头 | ✅ 14px / weight 500 / 不 uppercase / `text-muted`（`.data-table th`） | — | P1 已完成 |
@@ -277,14 +280,14 @@ Arco 的 tag / alert 规则是 **level-1 做底 + 高等级做字**，而不是�
 | 圆角阶 | ✅ 8 / 6 / 12 / 999 四套 → **控件 2px · 面板 4px · 胶囊 999px · 正圆 50%**（四个 token，见 §5.2） | — | P3 已完成 |
 | 间距 | ✅ 语义变量含 18px / 14px 破栅格 → 统一 **4px 基准**：4 / 8 / 12 / 16 / 20 / 24 / 32（Arco 自身度量的两处例外见 §7 #12） | — | P3 已完成 |
 | 字体栈 | ✅ `Inter + 系统西文`（缺 CJK，中文回退到随机系统字体） | `--font-sans`：Arco 正文字栈原样（含 PingFang SC / Hiragino Sans GB / Noto Sans / Microsoft YaHei）；`--font-mono`：`"SF Mono", Menlo, Consolas, monospace` | P4 已完成 |
-| 正文字号 | 12 / 13 / 14 混用 | 正文 **14** / 辅助 **12** / 标题 **16 · 20 · 24** | P4 |
+| 正文字号 | 12 / 13 / 14 混用；`body` 未设字号（继承 UA 的 16px） | 正文 **14** / 辅助 **12** / 标题 **16 · 20 · 24**；`body` 显式 **14px / line-height 1.5715**（Arco `body { font-size: 14px }` 与 `.arco-typography { line-height: 1.5715 }`） | P4 / P5 已完成 |
 
 ### 5.1 交互状态
 
 - **焦点**：所有可聚焦控件统一 `--primary` 边框 + 2px 外环。输入类用 `:focus`（点进去就该看得见），按钮与其余控件用 `:focus-visible`（鼠标点击不画环）。环只有一个 token：`--primary-ring`（primary-8 实色）。外环由零偏移 box-shadow 画出，落在边框盒**外侧**的周围表面上（页面 / 卡片 / 浮层），深色主题对所有这些底 ≥6.84:1、浅色 ≥10.29:1。曾被分出的 `--ring-on-fill` 把填充按钮的环画成页面底色——环在页面底上完全不可见（CodeRabbit 在 #1618 复核时发现），已废除。
 - **悬停**：行悬停用 `--bg-surface-hover`；链接 / 文字按钮用 `--primary-text`；填充按钮用 `--primary-hover`。
 - **按下**：填充按钮用 `--primary-active`；按压瞬间关掉过渡（Arco `.arco-btn:active { transition: none }`），状态变化不等动画。
-- **禁用**：`--disabled-opacity`（0.45）+ `--text-disabled` 文字 + `not-allowed` 光标，全应用一致；不参与对比度判定（WCAG 豁免）。
+- **禁用**：`--disabled-opacity`（0.45）+ `--text-disabled` 文字 + `not-allowed` 光标，全应用一致；不参与对比度判定（WCAG 豁免）。例外：**复选框**沿用 Arco 自己的禁用填充（未选 fill-3 边框 + fill-2 底，已选 primary-light-3），因为它整体按 Arco 的 Checkbox 规格实现（§5 复选框行）。
 - **动效**：仅在"操作引发状态变化"时使用（展开、确认、提交中）；页面加载不编排入场动画。全局 `prefers-reduced-motion` 兜底在 `base.css`。
 
 ### 5.2 两条度量尺度
@@ -389,6 +392,10 @@ Arco 还定义了 `--border-radius-large: 8px`，但编译产物里**没有任�
 | 10 | **填充按钮的 hover/active 取 primary-7 / primary-8，而非 Arco 的 5 / 7** | Arco 用白字，其深色 hover 填充 `#306FFF` 上白字仅 4.36:1、浅色 `#4080FF` 上白字仅 3.71:1，都低于 AA。本项目深色主题用深色字（`--on-fill`），两主题都取"文字安全侧"的 7/8 级——色阶方向相反，7 级在深色是更亮一档、在浅色是更暗一档，两边都 ≥6.8:1 |
 | 11 | **焦点环统一用 `--primary-ring`（primary-8 实色）** | Arco 的环（深色 `rgba(primary-6,.35)` / 浅色实心 primary-3）实测只有 ~1.6:1，达不到 WCAG 1.4.11 焦点指示器的 3:1。环像素画在边框盒外侧的周围表面上，primary-8 对页面 / 卡片 / 浮层全部 ≥6.84:1（深）、≥10.29:1（浅）。曾按「环落在填充上」分出过 `--ring-on-fill`（页面底色），导致填充按钮在页面底上环不可见，已统一并废除 |
 | 12 | **Arco 自身的两个组件度量不落在 4px 栅格上：按钮横向内边距 15px、表格单元格纵向内边距 9px** | 4px 栅格管的是**应用自己的布局间距**（间隙、内边距、外边距），不是从 Arco 实测来的组件度量——整个设计体系的对齐基准就是这些实测值（§5 开头："全部取自 Arco 编译产物实测值"）。改成 16px / 8px 会让按钮不再是 Arco 的按钮、表格不再是 Arco 的表格，1px 的收益抵不上这个代价。守卫测试 `tests/designGrid.test.js` 对这两处**逐条列出豁免**（文件 + 选择器 + 完整声明），其余任何越界值都会报错 |
+| 13 | **提示缓存开关的"开"色用提示缓存紫（`--prompt-cache-color`），不用 primary-6** | 该开关是"只看缓存提示"的功能过滤器，ON 态必须与同一抽屉里代表缓存命中的图例同色，否则图例与开关指向两套颜色。Arco 的 Switch 一律用 primary-6 |
+| 14 | **提示条图标用状态色的"文字安全级"（浅 success-8 / danger-7），不用 Arco 的 level-6** | Arco 的 success-6 `#00B42A` 在白底只有 2.78:1，达不到 WCAG 1.4.11 对有意义非文本图形（成功勾 / 失败警示）的 3:1 门槛。图标虽非文字，但同样承担状态语义，与 §7 #2 同源 |
+| 15 | **提示条用浮层的 4px 圆角与较强投影，不用 Arco Message 的 2px 圆角与 `0 4px 10px / 10%` 投影** | 本项目的提示条是带关闭按钮的**浮层**（fixed 定位 + 投影），不是 Arco 的紧凑条；§5.2 把 4px 定给"浮层"，投影也按浮层规格给。底色、描边、字号、文字色、图标色均已按 Arco Message 对齐（§5 提示条行） |
+| 16 | **开关的禁用态套用全应用的 `--disabled-opacity` 0.45，不用 Arco 的 fill-2 轨道 + primary-light-3** | Arco 的禁用开关是"另一套配色"，本项目统一用透明度表达禁用（§5.1），一个禁用控件在任何位置看起来都一样；禁用态豁免对比度判定 |
 
 ---
 
@@ -401,6 +408,7 @@ Arco 还定义了 `--border-radius-large: 8px`，但编译产物里**没有任�
 | **P2** ✅ | 焦点环与三态补齐：`focus-visible` 兜底、hover / active / disabled | `base.css`、`buttons.css`、`tables.css`、`forms.css`、`themes.css` | 低 |
 | **P3** ✅ | 间距改 4px 栅格，圆角收敛为 2 / 4 / 胶囊 / 正圆四档（§5.2） | `base.css`、`themes.css`、85 个模块与组件文件 | 低 |
 | **P4** ✅ | 去 uppercase（32 处）、字体栈补 CJK | `themes.css`、`base.css`、`forms.css`、`WorkflowChart` 等 30 个文件 | 低 |
+| **P5** ✅ | 严格对齐 Arco 编译产物：复选框、开关、按钮字重与描边、正文字号与行高、提示条（Message） | `forms.css`、`buttons.css`、`base.css`、`themes.css`、`FlashMessages.svelte`、`ProviderStatusSection.svelte`、`ConversationDrawer.svelte`、`RequestFilters.svelte` 等 12 个文件 | 低 —— 全部是既有控件的度量与取色，不改结构与交互 |
 
 ### 8.1 P0 落地清单（已实施）
 
@@ -464,7 +472,7 @@ Arco 还定义了 `--border-radius-large: 8px`，但编译产物里**没有任�
    - 新增 `--radius-control: 2px` / `--radius-panel: 4px` / `--radius-pill: 999px` / `--radius-circle: 50%`，删除 `--radius: 8px`。
    - 全应用 184 处 `border-radius` 全部改写成这四个 token 之一：60 处 `var(--radius)`（8px）按"控件 vs 面板"分流，36 处 `6px` 归控件，25 处 `999px` 归胶囊，8 处 `50%` 归正圆，其余按语义归位。
    - 分流的判据是 Arco 自己的用法：`.arco-modal` / `.arco-dropdown-menu` / `.arco-table-container` 用 medium（4px），`.arco-btn` / `.arco-tag` 用 small（2px），`.arco-avatar-circle` / spinner 用 circle（50%）。
-   - 少数特例按形状而非尺寸定档：开关轨道（34×18）与计数胶囊是胶囊，旋钮与状态点是正圆，表格里的 provider 标签是控件（2px）。
+   - 少数特例按形状而非尺寸定档：开关轨道与计数胶囊是胶囊，旋钮与状态点是正圆，表格里的 provider 标签是控件（2px）。
 2. **间距改 4px 栅格**（`base.css` + 85 个模块与组件文件）
    - `--space-*` 全部落到 4 的倍数：桌面 32 / 24 / 16 / 16 / 24 / 16；平板 20 / 16 / 20；手机 12 / 12 / 12 / 8 / 16 / 8。
    - 337 处越界的 `padding` / `margin` / `gap` 按"就近取整"改写：3→4、5→4、6→8、7→8、9→8、10→12、11→12、14→16、15→16、18→20、22→24……（`6` 与 `10` 恰好落在两级之间，一律向上取，让留白偏松不偏挤）。
@@ -495,7 +503,41 @@ Arco 还定义了 `--border-radius-large: 8px`，但编译产物里**没有任�
    - 断言表单控件继承字体栈（防止 Arial 悄悄回来）。
    - 断言两个 Canvas 字符串与 `--font-mono` 同栈——改 token 必须同步改 JS。
 
-### 8.7 验证
+### 8.7 P5 落地清单（已实施）
+
+本轮把 P0–P4 之后仍与 Arco 编译产物不符的 7 处逐条改正，全部以 `@arco-design/web-react@2.66.0` 的编译 CSS 为准。
+
+1. **复选框改用 Arco Checkbox 的规格**（`forms.css`）
+   - 全局 `input[type="checkbox"]` 规则：`appearance: none` + 14×14 + 2px fill-3 边框（`--border`）+ 2px 圆角 + bg-2 底（`--bg-surface`）；悬停边框转 fill-4（`--border-strong`）；勾选与半选是 primary-6 实心 + transparent 边框。
+   - 勾与横杠用内联 SVG `background-image`（伪元素在 `<input>` 上不渲染），并显式写 `background-size`（10×8 / 6×2）——SVG 没有固有尺寸时不写就会退回 300×150 的默认对象尺寸。
+   - 禁用态按 Arco：未选 fill-3 边框 + fill-2 底，已选 primary-light-3。
+   - 清掉 4 处组件私有的 `accent-color: var(--accent)` 覆盖（`InactiveToggle`、`PlaygroundToolbar`、`VirtualModelEditor`、`RequestsPage`）与 16px 尺寸覆盖——原生复选框已被 Arco 规格取代，这些覆盖全部作废。
+2. **开关改用 Arco Switch 的规格**（`forms.css`、`ProviderStatusSection.svelte`、`ConversationDrawer.svelte`）
+   - 轨道 40×24、旋钮 16px、内缩 4px、行程 16px（`translateX(16px)`），旋钮去掉投影（Arco 的 `.arco-switch-dot` 没有阴影）。
+   - 新增 token `--switch-track` = Arco 的 fill-4（浅色 `#C9CDD4`、深色 `rgba(255,255,255,.16)`），替换三处 `color-mix` 拼出来的轨道色。
+   - 缓动统一为 Arco 的 `cubic-bezier(0.34, 0.69, 0.1, 1)`（0.2s）。
+   - ON 态一律 primary-6；提示缓存开关保留提示缓存紫（§7 #13）。
+3. **按钮字重与描边**（`buttons.css`）
+   - 去掉 `.btn-primary` / `.btn-danger` 的 `font-weight: 600`——Arco 的 `.arco-btn` 是 `font-weight: 400`。
+   - 填充按钮的描边由 `color-mix(primary 70%, #000 10%)` 改为 `transparent`——Arco 的 `.arco-btn-primary` 是 `border: 1px solid transparent`。
+   - `.btn` 的 `line-height` 由 20px 改为 22px（Arco 的 `line-height: 1.5715` 落在 14px 上）。
+   - 顺手删掉 `.request-log-clear-btn` 私有的 `font-weight: 600`。
+4. **正文字号与行高**（`base.css`）
+   - `body` 显式 `font-size: 14px; line-height: 1.5715`（此前没有字号，继承 UA 的 16px）。Arco 的编译产物同样是 `body { font-size: 14px }` + `.arco-typography { line-height: 1.5715 }`。
+   - 未显式设字号的标题随之从 UA 的 16px 基准缩到 14px 基准（如 `h3` 的 1.17em 由 18.72px 变 16.38px）——这正是 Arco 在 14px body 上的同一套取值。
+5. **提示条改用 Arco Message 的取色**（`FlashMessages.svelte`）
+   - 成功与失败都是中性浮层底（`--bg-popup`）+ `--border` 描边 + 正文色文字，**只有图标带状态色**（`--success` / `--danger`）。此前是成功绿底、失败红底——那是 Arco 的 inline Alert，不是它的浮动提示。
+   - 入场辉光保留，但改为取该类状态色的色相（`--toast-hue`），底色不再染。
+6. **两处状态色偏离登记**（§7 #13–#16）：提示缓存开关的紫、提示条图标用文字安全级、提示条的浮层圆角与投影、开关禁用态用透明度。
+7. **新增守卫测试** `web/dashboard/tests/arcoConformance.test.js`（9 项）
+   - 断言复选框的 14×14 / 2px 边框 / fill-3 / bg-2 / 勾选 primary-6 / 悬停 fill-4 / SVG 勾的 `background-size`（没有固有尺寸时不写会退回 300×150）。
+   - 断言三处开关的 40×24 轨道、16px 旋钮、4px 内缩、16px 行程、Arco 缓动、旋钮无投影，以及 `--switch-track` 在两个主题里都是 Arco 的 fill-4。
+   - 断言按钮的 32px / `0 15px` / 14px / 22px 行高 / 填充按钮透明描边，并**扫描全库**禁止任何 `.btn*` 规则重新写上 600 字重。
+   - 断言 `body` 的 14px / 1.5715。
+   - 断言提示条是中性浮层底 + `--border` 描边 + 正文色文字，状态色只落在图标上。
+   - 回归验证：把复选框的 `width: 14px` 改成 `16px`，守卫测试立即报错。
+
+### 8.8 验证
 
 ```sh
 cd web/dashboard
@@ -507,6 +549,8 @@ npm run build    # dist 是 go:embed 进二进制的，必须重建才生效
 P3 后复测：svelte-check 零错误，1039 项测试通过（含 token 守卫 6 项 + 栅格守卫 4 项），构建产物含四个 `--radius-*` token，页面实测无越界间距。
 
 P4 后复测：svelte-check 零错误，1044 项测试通过（新增字体守卫 5 项），构建产物含 `--font-sans` / `--font-mono` 与 CJK 字族名、零个 `text-transform: uppercase`；浏览器实测页面 733 个元素只有两个字体族（应用 sans 栈 + mono 栈），无 Arial 残留。
+
+P5 后复测：svelte-check 零错误，1053 项测试通过（含新增的 Arco 规格守卫 9 项），`npm run build` 通过；真实网关实例（`go build` + 种子数据 + Playwright）实测——`body` 14px / 22.001px / 字重 400；复选框 14×14、圆角 2px、未选边框 `rgb(229,230,235)` + 白底、勾选 `rgb(22,93,255)` 实心 + 透明边框 + 10×8 白勾；开关轨道 40×24、旋钮 16px / 内缩 4px / 行程 16px、OFF 轨 `rgb(201,205,212)`（fill-4）、ON 轨 `rgb(22,93,255)`、旋钮无投影；按钮 14px / 22px / 字重 400 / 填充按钮描边透明 / 32px 高 / `0 15px` 内边距；提示条 `rgb(255,255,255)` 底 + `1px solid rgb(229,230,235)` 描边 + 正文色文字 + 图标 `rgb(0,128,38)`。
 
 > `internal/admin/dashboard/static/dist` 由 `make frontend` 生成并 embed 进 Go 二进制；改完前端必须 `npm run build` 再 `go build`，否则改动不生效。
 
@@ -528,7 +572,7 @@ P4 后复测：svelte-check 零错误，1044 项测试通过（新增字体守�
 
 ## 10. 验收清单
 
-- [x] `npm run check` 零错误，`npm test` 通过（1044 项）
+- [x] `npm run check` 零错误，`npm test` 通过（1053 项）
 - [x] 守卫测试能复现历史缺陷：把 `--text-muted` 改回 `#6B7785`、`--success-text` 改回 success-6、把 `--chart-day-marker` 改回 `var(--text)`，三者各自报错
 - [x] 深浅两主题的组件取色已实测（按钮 / 徽标 / 状态胶囊 / 告警 / 表格 / 仪表条 / 工作流节点 / 图表色板）
 - [x] 深浅两主题 × 6 个关键页（概览 / 模型 / 请求日志 / 用量 / 预算 / 设置）共 12 张截图 —— 真实网关实例（`go build` + 种子数据 + Playwright）截图存 `.playwright-mcp/verify/`，关键取色程序化实测：焦点环浅 `rgb(7,44,166)` / 深 `rgb(147,190,255)`、深色 toast 底为不透明 `color(srgb 0.16 0.27 0.19)`、移动端操作列 72px 恰容两颗 32px 按钮、uppercase 0 处、字族仅 2 token
@@ -542,6 +586,7 @@ P4 后复测：svelte-check 零错误，1044 项测试通过（新增字体守�
 - [x] 栅格守卫测试（`tests/designGrid.test.js`）能复现回归：注入 `border-radius: 7px` / `gap: 6px` 报错；把按钮的 `0 15px` 改成 `0 17px`（豁免不再匹配）同样报错
 - [x] P4：全应用零个 `text-transform: uppercase`（守卫测试断言）；`--font-sans` 含 CJK 字族、`--font-mono` 落地，15 处引用真正解析；表单控件改为继承字体栈，页面无 Arial 残留；字体守卫测试（`tests/fonts.test.js`）能复现回归：注入 `text-transform: uppercase` 或硬编码字栈报错
 - [x] 浏览器实测（Playwright，真实构建产物）：概览页 104 个不同样式的元素中越界间距为 0；`.card` 圆角 4px / padding 16px，`.nav-item` 圆角 2px，`.live-dot` 50%，`.chart-container` 圆角 4px / padding 24px；深浅两主题均正常
+- [x] P5：严格对齐 Arco 编译产物（@arco-design/web-react@2.66.0）——复选框 14×14 / fill-3 边框 / primary-6 勾选、开关 40×24 + 16px 旋钮 / fill-4 关闭轨 / primary-6 开启轨、按钮字重 400 + 填充按钮透明描边 + 22px 行高、`body` 14px / 1.5715、提示条改中性 Message 取色；两处状态色偏离与提示条的浮层圆角登记在 §7 #13–#16；新增 `tests/arcoConformance.test.js`（9 项）锁住这些度量，能复现回归（把复选框改成 16px 即报错）
 
 ---
 

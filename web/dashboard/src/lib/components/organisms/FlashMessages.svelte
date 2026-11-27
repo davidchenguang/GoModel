@@ -82,15 +82,15 @@
     width: max-content;
 
     max-width: min(480px, calc(100% - 32px));
-    /* Entry attention pulse: a colored glow (currentColor = the kind's
-       accent) that fades out, layered on the fly-in slide. */
+    /* Entry attention pulse: a colored glow (the kind's hue, set as
+       --toast-hue below) that fades out, layered on the fly-in slide. */
     animation: flash-toast-glow 900ms ease-out;
   }
 
   @keyframes flash-toast-glow {
     0% {
       box-shadow:
-        0 0 0 4px color-mix(in srgb, currentColor 45%, transparent),
+        0 0 0 4px color-mix(in srgb, var(--toast-hue, var(--text)) 45%, transparent),
         0 10px 30px rgba(0, 0, 0, 0.35);
     }
     100% {
@@ -106,19 +106,32 @@
     }
   }
 
+  /* Arco Message language (measured from .arco-message-success/.arco-
+     message-error): a NEUTRAL popup surface with a neutral border and body
+     text — the icon alone carries the status hue. The tinted-background
+     treatment belongs to Arco's inline Alert, not its floating messages. */
   .flash-toast-success {
-    background: var(--success-bg);
+    --toast-hue: var(--success);
 
-    border: 1px solid color-mix(in srgb, var(--success) 35%, var(--border));
-    color: var(--success-text);
+    background: var(--bg-popup);
+    border: 1px solid var(--border);
+    color: var(--text);
   }
 
   .flash-toast-error {
-    /* Errors are errors, not warnings: the danger ramp, matching Arco's own
-       error alert/message color. */
-    background: var(--danger-bg);
-    border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--border));
-    color: var(--danger-text);
+    --toast-hue: var(--danger);
+
+    background: var(--bg-popup);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .flash-toast-success :global(.flash-toast-icon) {
+    color: var(--success);
+  }
+
+  .flash-toast-error :global(.flash-toast-icon) {
+    color: var(--danger);
   }
 
 

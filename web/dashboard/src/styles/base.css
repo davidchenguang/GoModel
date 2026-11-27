@@ -14,7 +14,11 @@ body {
   font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  /* Arco's base typography: 14px body text at its canonical 1.5715
+     line-height (DESIGN.md §5). Controls and headings set their own sizes;
+     this is the inherited default. */
+  font-size: 14px;
+  line-height: 1.5715;
 }
 
 /* Form controls do NOT inherit the font stack: the UA stylesheet gives
