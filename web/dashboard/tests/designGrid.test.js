@@ -163,7 +163,8 @@ test("every spacing length sits on the 4px grid", () => {
         // Non-px lengths (rem/em/%) dodge the grid by not matching the px
         // scan below; reject them outright. auto / calc() / var() carry no
         // unit literal and pass (calc spacing references --space-* tokens).
-        if (/(^|\s)-?\d*\.?\d+(?:r?em|%|ch|ex|vw|vh)\b/.test(value)) {
+        // % has no word boundary after it, so it is matched on its own.
+        if (/(^|\s)-?\d*\.?\d+(?:(?:r?em|ch|ex|vw|vh)\b|%)/.test(value)) {
           offenders.push(`${rel}: ${selector} { ${property}: ${value} }`);
           continue;
         }

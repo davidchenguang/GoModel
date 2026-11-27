@@ -204,7 +204,7 @@
 | `--text-muted` | `rgba(255,255,255,.7)` | 8.36:1 on surface |
 | `--text-disabled` | `rgba(255,255,255,.3)` | 豁免 |
 | `--primary` | `#3C7EFF` | primary-6（填充 / 描边） |
-| `--primary-hover` | `#689FFF` | primary-7（文字安全级，见 §7 #10） | 6.81:1 深字 on hover 填充 |
+| `--primary-hover` | `#689FFF` | 6.81:1 深字 on hover 填充（primary-7，文字安全级，见 §7 #10） |
 | `--primary-text` | `#689FFF` | primary-7（文字） | 5.98:1 on surface |
 | `--accent` | → `--primary-text` | 兼容别名 | 5.98:1 on surface |
 | `--accent-strong` | `#93BEFF` | primary-8 | 8.26:1 on surface |
