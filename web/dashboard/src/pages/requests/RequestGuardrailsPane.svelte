@@ -229,7 +229,7 @@
   }
 
   .request-log-guardrails-json {
-    background: var(--bg);
+    background: var(--fill-2);
     border: 1px solid var(--border);
     border-radius: var(--radius-panel);
     box-sizing: border-box;

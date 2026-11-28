@@ -97,9 +97,8 @@
 <style>
   /* Both rules so the panel keeps its own surface under the table's
      `.data-table tr:hover td` highlight. */
-  .model-details-row :global(td),
-  .model-details-row:hover :global(td) {
-    background: color-mix(in srgb, var(--bg-surface) 70%, var(--bg));
+  .model-details-row :global(td), .model-details-row:hover :global(td) {
+    background: var(--fill-2);
     padding: 12px var(--space-cell) 16px;
   }
 

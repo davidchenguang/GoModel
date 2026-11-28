@@ -182,7 +182,7 @@
     padding: 2px 8px;
 
     border-radius: var(--radius-control);
-    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg-surface));
     white-space: nowrap;
   }
 

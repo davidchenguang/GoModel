@@ -93,7 +93,9 @@
   .request-log-entry {
     border: 1px solid var(--border);
     border-radius: var(--radius-panel);
-    background: var(--bg);
+    /* Arco nested band: the entry rides the fill layer, so the pane
+       and its active tab stay transparent and blend into it. */
+    background: var(--fill-2);
     overflow: hidden;
     transition:
       background 0.12s ease-out,

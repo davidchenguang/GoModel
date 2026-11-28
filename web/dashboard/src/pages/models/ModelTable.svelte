@@ -134,7 +134,7 @@
 
 <style>
   .provider-group-row :global(td) {
-    background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 6%, var(--bg-surface));
     padding-top: 12px;
     padding-bottom: 12px;
   }
@@ -146,7 +146,7 @@
 
 
   .provider-group-row:hover :global(td) {
-    background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg-surface));
   }
 
   .provider-group-header {

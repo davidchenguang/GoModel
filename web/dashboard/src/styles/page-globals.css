@@ -83,7 +83,8 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
-  background: color-mix(in srgb, var(--bg-surface) 72%, var(--bg) 28%);
+  /* Arco nested band: the fill layer over the modal surface. */
+  background: var(--fill-2);
 }
 
 .mcp-server-advanced > summary {
@@ -193,8 +194,8 @@
   color: var(--accent-strong, var(--accent));
   background: linear-gradient(
     to right,
-    color-mix(in srgb, var(--accent) 22%, var(--bg)) 50%,
-    var(--bg) 50%
+    color-mix(in srgb, var(--accent) 22%, var(--bg-surface)) 50%,
+    var(--bg-surface) 50%
   );
   border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
 }

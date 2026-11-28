@@ -56,7 +56,7 @@
 
 .budget-user-path {
   border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
-  background: color-mix(in srgb, var(--accent) 9%, var(--bg));
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg-surface));
 }
 
 
@@ -64,7 +64,7 @@
    one label reads the same everywhere in the dashboard. */
 .budget-label {
   border: 1px solid color-mix(in srgb, var(--label-color, var(--accent)) 45%, var(--border));
-  background: color-mix(in srgb, var(--label-color, var(--accent)) 14%, var(--bg));
+  background: color-mix(in srgb, var(--label-color, var(--accent)) 14%, var(--bg-surface));
 }
 
 
@@ -149,7 +149,8 @@
   height: 16px;
   overflow: hidden;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--border) 75%, var(--bg));
+  /* Arco Progress track (.arco-progress-line-outer): fill-3. */
+  background: var(--fill-3);
 }
 
 .budget-bar-fill {
@@ -160,7 +161,8 @@
 }
 
 .budget-bar-fill-usage {
-  background: color-mix(in srgb, var(--success) 82%, var(--accent));
+  /* Arco's success Progress fill is plain success-6. */
+  background: var(--success);
 }
 
 
@@ -174,7 +176,7 @@
    keeps its dark on-fill text override below). */
 
 .budget-bar-track-period-monthly {
-  background: color-mix(in srgb, #722ed1 22%, var(--bg));
+  background: color-mix(in srgb, #722ed1 22%, var(--bg-surface));
 }
 .budget-bar-fill-period-monthly {
   background: #722ed1;
@@ -182,14 +184,14 @@
 
 
 .budget-bar-track-period-weekly {
-  background: color-mix(in srgb, #03616c 22%, var(--bg));
+  background: color-mix(in srgb, #03616c 22%, var(--bg-surface));
 }
 .budget-bar-fill-period-weekly {
   background: #03616c;
 }
 
 .budget-bar-track-period-daily {
-  background: color-mix(in srgb, #a64500 22%, var(--bg));
+  background: color-mix(in srgb, #a64500 22%, var(--bg-surface));
 }
 .budget-bar-fill-period-daily {
   /* Darker than the #a64500 badge color: the badge only needs contrast
@@ -199,7 +201,7 @@
 }
 
 .budget-bar-track-period-hourly {
-  background: color-mix(in srgb, #a11069 22%, var(--bg));
+  background: color-mix(in srgb, #a11069 22%, var(--bg-surface));
 }
 .budget-bar-fill-period-hourly {
   background: #a11069;
@@ -207,7 +209,7 @@
 
 
 .budget-bar-track-period-custom {
-  background: color-mix(in srgb, #4e5969 22%, var(--bg));
+  background: color-mix(in srgb, #4e5969 22%, var(--bg-surface));
 }
 .budget-bar-fill-period-custom {
   background: #4e5969;
@@ -271,33 +273,33 @@
 
 .budget-period-label-monthly {
   border-color: color-mix(in srgb, #722ed1 62%, var(--border));
-  background: color-mix(in srgb, #722ed1 12%, var(--bg));
+  background: color-mix(in srgb, #722ed1 12%, var(--bg-surface));
   color: color-mix(in srgb, #722ed1 34%, var(--text) 66%);
 }
 
 .budget-period-label-weekly {
   border-color: color-mix(in srgb, #03616c 62%, var(--border));
-  background: color-mix(in srgb, #03616c 12%, var(--bg));
+  background: color-mix(in srgb, #03616c 12%, var(--bg-surface));
   color: color-mix(in srgb, #03616c 34%, var(--text) 66%);
 }
 
 .budget-period-label-daily {
   border-color: color-mix(in srgb, #a64500 62%, var(--border));
-  background: color-mix(in srgb, #a64500 12%, var(--bg));
+  background: color-mix(in srgb, #a64500 12%, var(--bg-surface));
   color: color-mix(in srgb, #a64500 34%, var(--text) 66%);
 }
 
 
 .budget-period-label-hourly {
   border-color: color-mix(in srgb, #a11069 62%, var(--border));
-  background: color-mix(in srgb, #a11069 12%, var(--bg));
+  background: color-mix(in srgb, #a11069 12%, var(--bg-surface));
   color: color-mix(in srgb, #a11069 34%, var(--text) 66%);
 }
 
 .budget-period-label-custom {
   border-style: dashed;
   border-color: color-mix(in srgb, #4e5969 68%, var(--border));
-  background: color-mix(in srgb, #4e5969 16%, var(--bg));
+  background: color-mix(in srgb, #4e5969 16%, var(--bg-surface));
   color: color-mix(in srgb, #4e5969 34%, var(--text) 66%);
 }
 
@@ -389,7 +391,8 @@
 }
 
 .budget-editor {
-  background: color-mix(in srgb, var(--bg-surface) 86%, var(--bg) 14%);
+  /* Arco nested band: the fill layer over the card, not a page-color mix. */
+  background: var(--fill-2);
 }
 
 .budget-settings-actions {

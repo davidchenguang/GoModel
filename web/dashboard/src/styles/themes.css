@@ -188,6 +188,7 @@
   --danger: var(--danger-6);
   --danger-text: var(--danger-7);
   --danger-bg: var(--danger-1);
+  --danger-bg-hover: var(--danger-2);
   --link: var(--primary-text);
   /* Categorical channel — the "currently executing" workflow node and the
      provider-scope hue. Cyan-6 in dark mode reads at 9.8:1 on the page. */
@@ -236,7 +237,7 @@
   --prompt-cache-color: color-mix(in srgb, var(--chart-prompt) 72%, #ffffff);
   --prompt-cache-color-bg: color-mix(in srgb, var(--token-prompt) 24%, var(--bg-surface));
   /* Activity-calendar ramp — a data ramp, sourced from the chart blue. */
-  --cal-level-0: #161b22;
+  --cal-level-0: var(--fill-2);
   --cal-level-1: color-mix(in srgb, var(--chart-prompt) 15%, var(--bg-surface));
   --cal-level-2: color-mix(in srgb, var(--chart-prompt) 25%, var(--bg-surface));
   --cal-level-3: color-mix(in srgb, var(--chart-prompt) 36%, var(--bg-surface));
@@ -411,6 +412,7 @@
   --danger: var(--danger-7);
   --danger-text: var(--danger-7);
   --danger-bg: #ffecec;
+  --danger-bg-hover: var(--danger-2);
   --link: var(--primary-text);
   /* Cyan-9 in light mode: cyan-6 (#14c9c9) is only 2.05:1 on white, so the
      categorical channel has to sit two levels darker to carry text. */
@@ -443,7 +445,7 @@
   --cache-meter-prompt: var(--token-prompt);
   --prompt-cache-color: color-mix(in srgb, var(--chart-prompt) 84%, #0f172a);
   --prompt-cache-color-bg: color-mix(in srgb, var(--token-prompt) 18%, var(--bg-surface));
-  --cal-level-0: #ebedf0;
+  --cal-level-0: var(--fill-2);
   --cal-level-1: color-mix(in srgb, var(--chart-prompt) 12%, #ffffff);
   --cal-level-2: color-mix(in srgb, var(--chart-prompt) 24%, #ffffff);
   --cal-level-3: color-mix(in srgb, var(--chart-prompt) 37%, #ffffff);

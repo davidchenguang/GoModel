@@ -143,7 +143,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
 
-  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-surface));
   font-size: 12px;
 }
 

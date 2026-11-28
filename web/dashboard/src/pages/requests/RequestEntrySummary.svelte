@@ -222,7 +222,7 @@
   }
 
   .request-log-entry-summary-live-in-progress {
-    background: color-mix(in srgb, var(--primary) 7%, var(--bg));
+    background: color-mix(in srgb, var(--primary) 7%, var(--bg-surface));
   }
 
   .request-log-entry-summary-has-interactions {
@@ -290,7 +290,7 @@
   }
 
   .request-log-thread-expander:hover {
-    background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 12%, var(--bg-surface));
     color: var(--accent);
   }
 
@@ -316,13 +316,13 @@
     padding: 0;
     border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
     border-radius: var(--radius-control);
-    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg-surface));
     color: var(--accent-strong, var(--accent));
     cursor: pointer;
   }
 
   .request-log-session-usage:hover {
-    background: color-mix(in srgb, var(--accent) 20%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 20%, var(--bg-surface));
     border-color: var(--accent);
   }
 
@@ -343,7 +343,7 @@
     border: 0;
     border-left: 1px solid var(--border);
     border-radius: 0;
-    background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 12%, var(--bg-surface));
     color: var(--accent);
     cursor: pointer;
     transition:
@@ -353,17 +353,17 @@
 
 
   .request-log-conversation-trigger:hover {
-    background: color-mix(in srgb, var(--accent) 20%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 20%, var(--bg-surface));
   }
 
   .request-log-conversation-trigger-active {
     border-left: 0;
     color: var(--accent-strong, var(--accent));
-    background: color-mix(in srgb, var(--accent) 28%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 28%, var(--bg-surface));
   }
 
   .request-log-conversation-trigger-active:hover {
-    background: color-mix(in srgb, var(--accent) 34%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 34%, var(--bg-surface));
   }
 
 

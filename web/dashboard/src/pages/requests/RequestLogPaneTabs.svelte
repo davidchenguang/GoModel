@@ -159,8 +159,8 @@
   .request-log-pane-tab-active {
     color: var(--text);
     border-color: var(--border);
-    border-bottom-color: var(--bg);
-    background: var(--bg);
+    border-bottom-color: transparent;
+    background: transparent;
   }
 
 
@@ -226,13 +226,13 @@
 
   .request-log-pane-kind:global(.request-log-pane-kind-failover) {
     color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg-surface));
     border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
   }
 
   .request-log-pane-kind:global(.request-log-pane-kind-retry) {
     color: var(--warning);
-    background: color-mix(in srgb, var(--warning) 14%, var(--bg));
+    background: color-mix(in srgb, var(--warning) 14%, var(--bg-surface));
     border-color: color-mix(in srgb, var(--warning) 30%, var(--border));
   }
 

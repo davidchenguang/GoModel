@@ -103,7 +103,7 @@
 
 
   .request-log-alias-badge {
-    background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg-surface));
     border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
     color: var(--accent-strong, var(--accent));
   }
@@ -112,26 +112,26 @@
 
      :global keeps the rule visible to the compiler at the base's specificity. */
   .provider-badge:global(.request-log-guardrail-badge-danger) {
-    background: color-mix(in srgb, var(--danger) 12%, var(--bg));
+    background: color-mix(in srgb, var(--danger) 12%, var(--bg-surface));
     border-color: color-mix(in srgb, var(--danger) 40%, var(--border));
     color: var(--danger);
   }
 
   .provider-badge:global(.request-log-guardrail-badge-warning) {
-    background: color-mix(in srgb, var(--warning) 12%, var(--bg));
+    background: color-mix(in srgb, var(--warning) 12%, var(--bg-surface));
     border-color: color-mix(in srgb, var(--warning) 40%, var(--border));
     color: var(--warning);
   }
 
   .request-log-session-usage-link {
-    background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 12%, var(--bg-surface));
     border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
     color: var(--accent-strong, var(--accent));
     cursor: pointer;
   }
 
   .request-log-session-usage-link:hover {
-    background: color-mix(in srgb, var(--accent) 22%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 22%, var(--bg-surface));
     border-color: var(--accent);
   }
 

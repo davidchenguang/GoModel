@@ -168,7 +168,7 @@
   border: 1px solid color-mix(in srgb, var(--label-color, var(--accent)) 45%, var(--border));
 
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--label-color, var(--accent)) 14%, var(--bg));
+  background: color-mix(in srgb, var(--label-color, var(--accent)) 14%, var(--bg-surface));
   color: var(--text);
   font-size: 11px;
   font-weight: 600;
@@ -182,11 +182,11 @@
 }
 
 .usage-label-chip:hover {
-  background: color-mix(in srgb, var(--label-color, var(--accent)) 26%, var(--bg));
+  background: color-mix(in srgb, var(--label-color, var(--accent)) 26%, var(--bg-surface));
 }
 
 .usage-label-chip.active {
-  background: color-mix(in srgb, var(--label-color, var(--accent)) 32%, var(--bg));
+  background: color-mix(in srgb, var(--label-color, var(--accent)) 32%, var(--bg-surface));
   border-color: var(--label-color, var(--accent));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--label-color, var(--accent)) 55%, transparent);
 }
@@ -251,7 +251,7 @@
 
   border-top: 0;
   border-radius: 0 0 var(--radius-panel) var(--radius-panel);
-  background: var(--bg);
+  background: transparent;
   min-width: 0;
 
   padding: 12px;

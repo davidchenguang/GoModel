@@ -15,7 +15,11 @@
 //     line height (22px) and the filled variants' transparent border;
 //   - the body carries Arco's 14px / 1.5715 base typography;
 //   - the toast is Arco's Message: a neutral popup surface whose icon
-//     alone carries the status hue.
+//     alone carries the status hue;
+//   - no surface composes a background from the page color (P8): nested
+//     bands ride the fill layer, segmented controls use the checked-radio
+//     surface, budget bars follow Arco's Progress anatomy, and danger
+//     outline buttons use the -1/-2 token pair.
 
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -437,4 +441,119 @@ test("status badges never wrap their label", () => {
   assert.ok(body, "page-globals.css must define .auth-key-status-badge");
   assert.equal(decl(body, "white-space"), "nowrap");
   assert.equal(decl(body, "height"), "24px");
+});
+
+test("no surface composes a background from the page color", () => {
+  // P8: the dark "trench" — nested panels, chips, tracks and controls mixed
+  // the page color (--bg, bg-1) into card surfaces, so dark cards carried
+  // patches darker than themselves. Arco never composes a surface from the
+  // page color: nested bands are the fill layer, controls are fill fields,
+  // and the page color appears only under the page itself (base.css body).
+  const offenders = [];
+  for (const file of walk(SRC)) {
+    const css = stripComments(cssOf(file));
+    if (relative(ROOT, file).endsWith("styles/base.css")) continue;
+    const declRe = /(?:^|[;{])\s*(background(?:-color|-image)?)\s*:\s*([^;{}]+)/g;
+    let m;
+    while ((m = declRe.exec(css))) {
+      if (/var\(--bg\)(?![\w-])/.test(m[2])) {
+        offenders.push(
+          `${relative(ROOT, file)}: ${m[1]}: ${m[2].trim().slice(0, 60)}`,
+        );
+      }
+    }
+  }
+  assert.deepEqual(offenders, [], "only the page itself paints --bg");
+});
+
+test("nested disclosure panels ride the fill layer", () => {
+  // Arco's nested surfaces are the fill layer over the local surface —
+  // never a page-color mix, which is darker than the card in dark mode.
+  // The request-log pane and its active tab stay transparent so the pane
+  // blends into the entry band without painting a seam.
+  const cases = [
+    [join(SRC, "pages/requests/RequestEntryRow.svelte"), ".request-log-entry", "var(--fill-2)"],
+    [join(SRC, "styles/usage-requests.css"), ".request-log-pane", "transparent"],
+    [join(SRC, "pages/requests/RequestLogPaneTabs.svelte"), ".request-log-pane-tab-active", "transparent"],
+    [join(SRC, "pages/guardrails/GuardrailEditor.svelte"), ".guardrail-advanced", "var(--fill-2)"],
+    [join(SRC, "styles/page-globals.css"), ".mcp-server-advanced", "var(--fill-2)"],
+    [join(SRC, "styles/budgets.css"), ".budget-editor", "var(--fill-2)"],
+    [
+      join(SRC, "pages/models/ModelDetails.svelte"),
+      ".model-details-row :global(td), .model-details-row:hover :global(td)",
+      "var(--fill-2)",
+    ],
+  ];
+  for (const [path, selector, value] of cases) {
+    const body = rule(cssOf(path), selector);
+    assert.ok(body, `${selector} must exist in ${relative(ROOT, path)}`);
+    assert.equal(decl(body, "background"), value, `${selector} background`);
+  }
+  const tab = rule(
+    cssOf(join(SRC, "pages/requests/RequestLogPaneTabs.svelte")),
+    ".request-log-pane-tab-active",
+  );
+  assert.equal(decl(tab, "border-bottom-color"), "transparent");
+});
+
+test("the calendar's empty cells are the fill layer, not a GitHub grey", () => {
+  // #161B22 / #EBEDF0 were GitHub's palette; Arco has no such tier. The
+  // empty cell is the same fill layer every other nested surface uses.
+  const values = [...THEMES.matchAll(/--cal-level-0:\s*([^;]+);/g)].map(
+    (m) => m[1].trim(),
+  );
+  assert.equal(values.length, 2, "both themes define the empty cell");
+  assert.ok(values.every((v) => v === "var(--fill-2)"), values.join(" | "));
+});
+
+test("budget bars follow Arco's Progress anatomy", () => {
+  // .arco-progress-line-outer { background-color: var(--color-fill-3) } and
+  // the success fill is plain success-6 — not a green/blue blend.
+  const budgets = readFileSync(join(SRC, "styles/budgets.css"), "utf8");
+  const track = rule(budgets, ".budget-bar-track");
+  assert.equal(decl(track, "background"), "var(--fill-3)");
+  const fill = rule(budgets, ".budget-bar-fill-usage");
+  assert.equal(decl(fill, "background"), "var(--success)");
+});
+
+test("page-local segmented controls follow Arco's checked radio", () => {
+  // .arco-radio-button.arco-radio-checked { background-color:
+  // var(--color-bg-5); color: rgb(var(--primary-6)); font-weight: 500 } —
+  // a bg-5 surface with primary text, never a solid primary-6 block.
+  for (const [path, selector] of [
+    [join(SRC, "pages/models/ModelsPage.svelte"), ".category-tab.active"],
+    [join(SRC, "pages/usage/UsageBreakdownChart.svelte"), ".chart-view-btn.active"],
+  ]) {
+    const body = rule(cssOf(path), selector);
+    assert.ok(body, `${selector} must exist`);
+    assert.equal(decl(body, "background"), "var(--bg-popup)");
+    assert.equal(decl(body, "color"), "var(--primary-text)");
+  }
+  // The Models tab carries a border; the chart toggle's base is border:none.
+  const cat = rule(
+    cssOf(join(SRC, "pages/models/ModelsPage.svelte")),
+    ".category-tab.active",
+  );
+  assert.equal(decl(cat, "border-color"), "transparent");
+  const count = rule(
+    cssOf(join(SRC, "pages/models/ModelsPage.svelte")),
+    ".category-tab .tab-count",
+  );
+  assert.equal(decl(count, "background"), "var(--fill-3)");
+});
+
+test("danger outline buttons use Arco's -1/-2 token pair", () => {
+  // .arco-btn-secondary.arco-btn-status-danger paints danger-light-1 with a
+  // danger-light-2 hover — solid ramp tiers, not translucent danger mixes.
+  const btn = rule(BUTTONS, ".btn-danger-outline");
+  assert.equal(decl(btn, "background"), "var(--danger-bg)");
+  const hover = rule(BUTTONS, ".btn-danger-outline:hover:not(:disabled)");
+  assert.equal(decl(hover, "background"), "var(--danger-bg-hover)");
+  const row = rule(TABLES, ".table-action-btn-danger");
+  assert.equal(decl(row, "background"), "var(--danger-bg)");
+  const values = [...THEMES.matchAll(/--danger-bg-hover:\s*([^;]+);/g)].map(
+    (m) => m[1].trim(),
+  );
+  assert.equal(values.length, 2, "both themes define the danger hover");
+  assert.ok(values.every((v) => v === "var(--danger-2)"), values.join(" | "));
 });

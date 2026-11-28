@@ -184,7 +184,7 @@
     padding: 12px 12px;
     border: 1px solid var(--border);
     border-radius: var(--radius-panel);
-    background: var(--bg);
+    background: var(--fill-2);
     color: var(--text-muted);
     font-size: 13px;
 
@@ -208,7 +208,8 @@
   }
 
 .pricing-preview-header {
-    background: var(--bg);
+    /* Arco table header: the neutral-2 band. */
+    background: var(--neutral-2);
     color: var(--text-muted);
     font-size: 12px;
     font-weight: 600;

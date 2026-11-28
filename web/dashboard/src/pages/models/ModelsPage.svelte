@@ -261,10 +261,11 @@
   }
 
 .category-tab.active {
-    background: var(--primary);
-    color: var(--on-fill);
+    /* Arco radio-button checked: bg-5 surface, primary-6 text, weight 500. */
+    background: var(--bg-popup);
+    color: var(--primary-text);
 
-    border-color: var(--primary);
+    border-color: transparent;
   }
 
 
@@ -276,16 +277,13 @@
 
     height: 18px;
     padding: 0 4px;
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--fill-3);
     border-radius: var(--radius-pill);
     font-size: 11px;
     font-weight: 600;
     line-height: 1;
   }
 
-.category-tab:not(.active) .tab-count {
-    background: var(--bg);
-  }
 
 @media (max-width: 768px) {
   /* Category tabs mobile */

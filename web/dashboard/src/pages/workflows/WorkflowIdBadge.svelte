@@ -179,7 +179,7 @@
 
   .workflow-pipeline-meta-copied:hover,
   .workflow-pipeline-meta-copied:focus-visible {
-    background: color-mix(in srgb, var(--success) 12%, var(--bg));
+    background: color-mix(in srgb, var(--success) 12%, var(--bg-surface));
     border-color: color-mix(in srgb, var(--success) 40%, var(--border));
     color: var(--success);
   }
@@ -194,7 +194,7 @@
   .workflow-pipeline-meta-error,
   .workflow-pipeline-meta-error:hover,
   .workflow-pipeline-meta-error:focus-visible {
-    background: color-mix(in srgb, var(--danger) 10%, var(--bg));
+    background: color-mix(in srgb, var(--danger) 10%, var(--bg-surface));
     border-color: color-mix(in srgb, var(--danger) 34%, var(--border));
     color: var(--danger);
   }

@@ -122,7 +122,7 @@
     display: block;
     width: 100%;
     height: auto;
-    background: var(--bg);
+    background: var(--fill-2);
     border: 1px solid var(--border);
 
     border-radius: var(--radius-panel);

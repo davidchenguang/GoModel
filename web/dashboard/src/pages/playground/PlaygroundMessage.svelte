@@ -163,8 +163,8 @@
        message header with the other Playground controls. */
     height: 32px;
     padding: 0 8px;
-    background: var(--bg);
-    border: 1px solid var(--border);
+    background: var(--fill-2);
+    border: 1px solid transparent;
     border-radius: var(--radius-control);
     color: var(--playground-role-color, var(--text));
     font-size: 12px;
@@ -194,7 +194,7 @@
   .playground-message-body {
     min-height: 44px;
     padding: 8px 12px;
-    background: var(--bg);
+    background: var(--fill-2);
     font-size: 13px;
     line-height: 1.5;
     field-sizing: content;

@@ -48,7 +48,7 @@
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
     border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg-surface));
     color: var(--accent-strong, var(--accent));
 
     vertical-align: middle;
@@ -56,7 +56,7 @@
 
   .session-id-chip:hover,
   .session-id-chip.active {
-    background: color-mix(in srgb, var(--accent) 20%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 20%, var(--bg-surface));
     border-color: var(--accent);
   }
 

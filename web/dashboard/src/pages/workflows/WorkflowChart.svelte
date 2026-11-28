@@ -341,7 +341,7 @@
     margin-bottom: 12px;
     border-radius: var(--radius-panel);
     border: 1px solid var(--border);
-    background: var(--bg);
+    background: var(--fill-2);
   }
 
   /* ─── Main pipeline row ─── */
@@ -366,7 +366,7 @@
     height: 28px;
 
     border-radius: var(--radius-control);
-    background: var(--bg);
+    background: var(--fill-2);
     color: var(--text-muted);
   }
 
@@ -413,7 +413,7 @@
     font-weight: 800;
     white-space: nowrap;
     border: 1px solid var(--border);
-    background: var(--bg);
+    background: var(--fill-2);
     color: var(--text-muted);
     line-height: 1.5;
   }
@@ -470,7 +470,7 @@
   }
 
   .workflow-node-feature .workflow-node-icon {
-    background: color-mix(in srgb, var(--accent) 16%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 16%, var(--bg-surface));
     color: var(--accent);
   }
 
@@ -839,7 +839,7 @@
     padding: 0 4px;
     border-radius: var(--radius-control);
 
-    background: color-mix(in srgb, var(--text-muted) 14%, var(--bg));
+    background: color-mix(in srgb, var(--text-muted) 14%, var(--bg-surface));
     color: var(--text-muted);
     font-family: inherit;
 
@@ -909,7 +909,7 @@
      icon/label/sub/badge rules above so they win the cascade —
      as global rules they would lose ties to the scoped bases. */
   .workflow-node-success .workflow-node-icon {
-    background: color-mix(in srgb, var(--success) 18%, var(--bg));
+    background: color-mix(in srgb, var(--success) 18%, var(--bg-surface));
     color: var(--success);
   }
 
@@ -929,13 +929,13 @@
   }
 
   .workflow-node-success .workflow-node-badge {
-    background: color-mix(in srgb, var(--success) 14%, var(--bg));
+    background: color-mix(in srgb, var(--success) 14%, var(--bg-surface));
     border-color: color-mix(in srgb, var(--success) 38%, var(--border));
     color: var(--success);
   }
 
   .workflow-node-current .workflow-node-icon {
-    background: color-mix(in srgb, var(--category-1) 16%, var(--bg));
+    background: color-mix(in srgb, var(--category-1) 16%, var(--bg-surface));
     color: var(--category-1);
   }
 
@@ -952,13 +952,13 @@
   }
 
   .workflow-node-current .workflow-node-badge {
-    background: color-mix(in srgb, var(--category-1) 13%, var(--bg));
+    background: color-mix(in srgb, var(--category-1) 13%, var(--bg-surface));
     border-color: color-mix(in srgb, var(--category-1) 36%, var(--border));
     color: var(--category-1);
   }
 
   .workflow-node-warning .workflow-node-icon {
-    background: color-mix(in srgb, var(--warning) 14%, var(--bg));
+    background: color-mix(in srgb, var(--warning) 14%, var(--bg-surface));
     color: var(--warning);
   }
 
@@ -975,13 +975,13 @@
   }
 
   .workflow-node-warning .workflow-node-badge {
-    background: color-mix(in srgb, var(--warning) 14%, var(--bg));
+    background: color-mix(in srgb, var(--warning) 14%, var(--bg-surface));
     border-color: color-mix(in srgb, var(--warning) 38%, var(--border));
     color: var(--warning);
   }
 
   .workflow-node-error .workflow-node-icon {
-    background: color-mix(in srgb, var(--danger) 14%, var(--bg));
+    background: color-mix(in srgb, var(--danger) 14%, var(--bg-surface));
     color: var(--danger);
   }
 
@@ -998,7 +998,7 @@
   }
 
   .workflow-node-neutral .workflow-node-icon {
-    background: color-mix(in srgb, var(--text-muted) 12%, var(--bg));
+    background: color-mix(in srgb, var(--text-muted) 12%, var(--bg-surface));
     color: var(--text-muted);
   }
 
@@ -1015,7 +1015,7 @@
   }
 
   .workflow-node-neutral .workflow-node-badge {
-    background: color-mix(in srgb, var(--text-muted) 10%, var(--bg));
+    background: color-mix(in srgb, var(--text-muted) 10%, var(--bg-surface));
     border-color: color-mix(in srgb, var(--text-muted) 28%, var(--border));
     color: var(--text-muted);
   }

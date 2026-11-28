@@ -190,7 +190,7 @@
     padding: 12px;
     border: 1px solid var(--border);
     border-radius: var(--radius-panel);
-    background: var(--bg);
+    background: var(--fill-2);
     color: var(--text);
     font-size: 12px;
     line-height: 1.55;

@@ -437,7 +437,7 @@ import {
     flex: 0 0 24px;
     border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border));
     border-radius: var(--radius-circle);
-    background: var(--bg);
+    background: var(--fill-2);
 
     color: var(--accent);
   }

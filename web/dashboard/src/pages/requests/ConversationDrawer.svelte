@@ -686,7 +686,8 @@
     border-radius: var(--radius-control);
 
     padding: 8px 12px;
-    background: var(--bg);
+    background: var(--fill-2);
+    border-color: transparent;
     color: var(--text);
 
     font: inherit;
@@ -752,7 +753,8 @@
     padding: 4px 8px;
     border: 1px solid var(--border);
     border-radius: var(--radius-control);
-    background: var(--bg);
+    background: var(--fill-2);
+    border-color: transparent;
 
     color: var(--text);
     font-size: 11px;
@@ -809,7 +811,7 @@
   }
 
   .conversation-cache-switch.is-active {
-    background: color-mix(in srgb, var(--prompt-cache-color) 80%, var(--bg));
+    background: color-mix(in srgb, var(--prompt-cache-color) 80%, var(--bg-surface));
   }
 
   .conversation-cache-switch-thumb {

@@ -161,7 +161,7 @@
     border: 1px solid var(--border);
 
     border-radius: var(--radius-panel);
-    background: var(--bg);
+    background: var(--fill-2);
   }
 
 

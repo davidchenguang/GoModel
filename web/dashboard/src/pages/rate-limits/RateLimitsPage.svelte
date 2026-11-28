@@ -283,7 +283,7 @@
 
   .rate-limit-tab.active .rate-limit-tab-count {
     color: inherit;
-    background: color-mix(in srgb, var(--scope-hue) 18%, var(--bg));
+    background: color-mix(in srgb, var(--scope-hue) 18%, var(--bg-surface));
   }
 
   @media (max-width: 768px) {
@@ -369,7 +369,7 @@
      this override must be strengthened to match or the rail hue is lost. */
   .rate-limit-group :global(.budget-scope-value) {
     border-color: color-mix(in srgb, var(--scope-hue) 40%, var(--border));
-    background: color-mix(in srgb, var(--scope-hue) 12%, var(--bg));
+    background: color-mix(in srgb, var(--scope-hue) 12%, var(--bg-surface));
   }
 
   .rate-limit-subgroup {

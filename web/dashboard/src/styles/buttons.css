@@ -97,13 +97,13 @@
      danger-light-1 fill, danger-6 text, transparent border. */
   color: var(--danger);
   border-color: transparent;
-  background: color-mix(in srgb, var(--danger) 20%, transparent);
+  background: var(--danger-bg);
 }
 
 
 .btn-danger-outline:hover:not(:disabled) {
   color: var(--danger);
-  background: color-mix(in srgb, var(--danger) 35%, transparent);
+  background: var(--danger-bg-hover);
 }
 
 .btn-danger {

@@ -245,7 +245,7 @@
     min-width: 0;
     overflow-x: auto;
     padding: 8px 12px;
-    background: var(--bg);
+    background: var(--fill-2);
     border: 1px solid var(--border);
     border-radius: var(--radius-panel);
     font-size: 13px;

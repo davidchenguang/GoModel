@@ -394,8 +394,8 @@ import { endpointListSummary, endpointsSelected } from "./usage-endpoints.js";
   display: inline-flex;
 
   align-items: center;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: var(--fill-2);
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
   padding: 2px;
 }
@@ -422,8 +422,9 @@ import { endpointListSummary, endpointsSelected } from "./usage-endpoints.js";
 }
 
 .chart-view-btn.active {
-  background: var(--primary);
-  color: var(--on-fill);
+  /* Arco radio-button checked: bg-5 surface, primary text. */
+  background: var(--bg-popup);
+  color: var(--primary-text);
 }
 
 

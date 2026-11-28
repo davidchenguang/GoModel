@@ -137,7 +137,7 @@
 
     padding: 12px 44px 12px 12px;
     max-width: 94%;
-    background: var(--bg);
+    background: var(--fill-2);
   }
 
 
@@ -159,20 +159,20 @@
 
   .chat-message.role-assistant {
     align-self: flex-end;
-    background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 18%, var(--bg-surface));
   }
 
   .chat-message.role-system {
     align-self: center;
     width: 100%;
     max-width: 100%;
-    background: color-mix(in srgb, var(--warning) 10%, var(--bg));
+    background: color-mix(in srgb, var(--warning) 10%, var(--bg-surface));
   }
 
   .chat-message.role-error {
     align-self: flex-end;
     border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
-    background: color-mix(in srgb, var(--danger) 10%, var(--bg));
+    background: color-mix(in srgb, var(--danger) 10%, var(--bg-surface));
   }
 
 

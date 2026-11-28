@@ -234,7 +234,7 @@
   /* Read-only chip variant (e.g. API key labels) — same look, no affordance. */
   .usage-label-chip-static, .usage-label-chip-static:hover {
     cursor: default;
-    background: color-mix(in srgb, var(--label-color, var(--accent)) 14%, var(--bg));
+    background: color-mix(in srgb, var(--label-color, var(--accent)) 14%, var(--bg-surface));
   }
 
 
@@ -255,7 +255,7 @@
     font-size: 12px;
     padding: 2px 8px;
     border-radius: var(--radius-control);
-    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg-surface));
 
     white-space: nowrap;
   }

@@ -264,7 +264,7 @@
     flex-direction: column;
     gap: 4px;
     padding: 12px 12px;
-    background: var(--bg);
+    background: var(--fill-2);
 
     border: 1px solid var(--border);
     border-radius: var(--radius-control);
@@ -279,7 +279,7 @@
 
   .provider-status-meta-link:hover {
     border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-    background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg-surface));
   }
 
   .provider-status-meta-link:hover .provider-status-meta-value {
