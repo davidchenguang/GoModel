@@ -216,8 +216,8 @@
 
   .auth-key-issued-banner {
 
-    background: color-mix(in srgb, var(--success) 8%, var(--bg-surface));
-    border: 1px solid color-mix(in srgb, var(--success) 30%, var(--border));
+    background: var(--success-bg);
+    border: 1px solid transparent;
     border-radius: var(--radius-panel);
     padding: 16px;
     margin-bottom: 20px;
@@ -228,7 +228,7 @@
     font-size: 13px;
     font-weight: 600;
     margin-bottom: 12px;
-    color: color-mix(in srgb, var(--success) 80%, var(--text));
+    color: var(--success);
   }
 
 

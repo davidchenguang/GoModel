@@ -232,8 +232,8 @@
 
   .request-log-pane-kind:global(.request-log-pane-kind-retry) {
     color: var(--warning);
-    background: color-mix(in srgb, var(--warning) 14%, var(--bg-surface));
-    border-color: color-mix(in srgb, var(--warning) 30%, var(--border));
+    background: var(--warning-bg);
+    border-color: transparent;
   }
 
   /* Share of the request body removed by a rewrite (e.g. token compression),

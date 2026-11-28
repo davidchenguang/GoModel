@@ -186,6 +186,11 @@
   --danger-text: var(--danger-7);
   --danger-bg: var(--danger-1);
   --danger-bg-hover: var(--danger-2);
+  /* Filled danger buttons climb the ramp like primary's 7/8 hover pair
+     (DESIGN.md §5.1): dark fills brighten so the dark --on-fill text keeps
+     its contrast. */
+  --danger-hover: var(--danger-7);
+  --danger-active: var(--danger-8);
   --link: var(--primary-text);
   /* Categorical channel — the "currently executing" workflow node and the
      provider-scope hue. Cyan-6 in dark mode reads at 9.8:1 on the page. */
@@ -409,6 +414,10 @@
   --danger-text: var(--danger-7);
   --danger-bg: #ffecec;
   --danger-bg-hover: var(--danger-2);
+  /* Light fills start at danger-7 (the AA-safe base) and darken one step;
+     the ramp inverts versus dark, same as primary's hover pair. */
+  --danger-hover: var(--danger-8);
+  --danger-active: var(--danger-8);
   --link: var(--primary-text);
   /* Cyan-9 in light mode: cyan-6 (#14c9c9) is only 2.05:1 on white, so the
      categorical channel has to sit two levels darker to carry text. */

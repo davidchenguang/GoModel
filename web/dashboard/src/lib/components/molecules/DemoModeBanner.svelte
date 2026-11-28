@@ -26,9 +26,9 @@
     gap: 12px;
     margin-bottom: 24px;
     padding: 12px 16px;
-    border: 1px solid color-mix(in srgb, var(--warning) 55%, var(--border));
+    border: 1px solid transparent;
     border-radius: var(--radius-panel);
-    background: color-mix(in srgb, var(--warning) 14%, var(--bg-surface));
+    background: var(--warning-bg);
     color: var(--text);
 
     box-shadow: 0 8px 24px color-mix(in srgb, var(--bg) 70%, transparent);
@@ -70,14 +70,17 @@
     align-items: center;
     min-height: 28px;
     padding: 4px 8px;
-    border: 1px solid color-mix(in srgb, var(--warning) 42%, var(--border));
-    /* Button-like link: control radius (the banner around it keeps the
-       panel radius). */
+    border: 1px solid transparent;
+    /* Button-like link inside the warning-1 alert band: Arco puts neutral
+       secondary buttons in alerts, so this rides the secondary fill rather
+       than another warning wash. Control radius (the banner around it
+       keeps the panel radius). */
     border-radius: var(--radius-control);
+    background: var(--secondary-btn);
 
-    color: var(--text);
+    color: var(--text-secondary);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1;
     text-decoration: none;
 
@@ -85,8 +88,7 @@
   }
 
   .demo-mode-banner-links :global(a:hover) {
-    border-color: var(--warning);
-    background: color-mix(in srgb, var(--warning) 16%, transparent);
+    background: var(--secondary-btn-hover);
     color: var(--text);
   }
 

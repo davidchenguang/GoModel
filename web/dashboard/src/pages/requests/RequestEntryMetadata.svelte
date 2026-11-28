@@ -110,16 +110,17 @@
 
   /* Guardrail verdict badges; the class is picked in script, so the compound
 
-     :global keeps the rule visible to the compiler at the base's specificity. */
+     :global keeps the rule visible to the compiler at the base's specificity.
+     Arco Tag formula: the -1 tier under a -6/-8 label, transparent border. */
   .provider-badge:global(.request-log-guardrail-badge-danger) {
-    background: color-mix(in srgb, var(--danger) 12%, var(--bg-surface));
-    border-color: color-mix(in srgb, var(--danger) 40%, var(--border));
+    background: var(--danger-bg);
+    border-color: transparent;
     color: var(--danger);
   }
 
   .provider-badge:global(.request-log-guardrail-badge-warning) {
-    background: color-mix(in srgb, var(--warning) 12%, var(--bg-surface));
-    border-color: color-mix(in srgb, var(--warning) 40%, var(--border));
+    background: var(--warning-bg);
+    border-color: transparent;
     color: var(--warning);
   }
 

@@ -218,37 +218,36 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 28px;
+    min-height: 24px;
 
-    padding: 0 12px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border);
+    padding: 0 8px;
+    border-radius: var(--radius-control);
+    border: 1px solid transparent;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 500;
 
     white-space: nowrap;
   }
 
-  /* Status pill palette: reads identically to the breaker-state pill inside
-     the details (ProviderStatusCardDetails.svelte keeps its half of these
-
-     rules). Kept here because the pill's state class is a computed string. */
+  /* Status pill palette: Arco's Tag formula (DESIGN.md §5 状态标签) — the
+     -1 solid ramp tier under a -6/-8 label with a transparent border; the
+     old color-mix washes painted browns Arco never ships. Reads identically
+     to the breaker-state pill inside the details
+     (ProviderStatusCardDetails.svelte keeps its half of these rules). Kept
+     here because the pill's state class is a computed string. */
   .provider-status-pill.is-healthy {
     color: var(--success);
-    border-color: color-mix(in srgb, var(--success) 45%, var(--border));
-    background: color-mix(in srgb, var(--success) 10%, transparent);
+    background: var(--success-bg);
   }
 
   .provider-status-pill.is-degraded {
     color: var(--warning);
-    border-color: color-mix(in srgb, var(--warning) 48%, var(--border));
-    background: color-mix(in srgb, var(--warning) 26%, var(--bg-surface));
+    background: var(--warning-bg);
   }
 
   .provider-status-pill.is-unhealthy {
     color: var(--danger);
-    border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
-    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    background: var(--danger-bg);
   }
 
   .provider-status-meta {

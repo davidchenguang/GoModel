@@ -701,3 +701,90 @@ test("dialog close buttons keep the 14px default glyph", () => {
   assert.match(picker, /<svg width="14" height="14" viewBox="0 0 16 16"/);
   assert.match(picker, /<svg class="date-picker-chevron"[^>]*width="12" height="12"/);
 });
+
+test("status surfaces never mix semantic colors by hand", () => {
+  // DESIGN.md §5 状态着色总则: a status background/border is the -1 ramp
+  // tier (--success-bg / --warning-bg / --danger-bg) with a transparent
+  // border, exactly Arco's Tag and Alert formula, and a status LABEL is the
+  // solid -6/-8 text token. Mixing var(--success|--warning|--danger) into
+  // a surface or label with color-mix() paints tints Arco never ships (the
+  // "brown" family) and is forbidden on flat surfaces.
+  // Colour inside charts, meters and gradients is data encoding, not
+  // chrome, and stays exempt: the workflow chart file wholesale, the
+  // rate-limit pressure rows (gradient meters) and the live-dot pulse.
+  const ALLOWED_FILES = [
+    join(SRC, "pages/workflows/WorkflowChart.svelte"),
+  ];
+  const ALLOWED_SELECTORS = [".rate-limit-pressure-row", ".live-dot"];
+  const MIX = /color-mix\([^)]*var\(--(?:success|warning|danger)[\w-]*\)/;
+  const PAINT = /(?:^|;)\s*(?:background(?:-color)?|border(?:-[a-z]+)?|color)\s*:[^;]*/g;
+  for (const file of walk(SRC)) {
+    if (ALLOWED_FILES.includes(file)) continue;
+    const css = stripComments(cssOf(file));
+    const blocks = /([^{}]*)\{([^{}]*)\}/g;
+    let m;
+    while ((m = blocks.exec(css))) {
+      const prelude = m[1];
+      if (ALLOWED_SELECTORS.some((s) => prelude.includes(s))) continue;
+      for (const d of m[2].matchAll(PAINT)) {
+        assert.ok(
+          !MIX.test(d[0]),
+          `${relative(ROOT, file)}: "${d[0].trim().slice(0, 90)}" mixes a semantic status color into a surface or label — use the -1 tier token (--*-bg) / solid text token instead`,
+        );
+      }
+    }
+  }
+  // The exempted rules themselves must still exist where claimed.
+  for (const [path, selector] of [
+    [join(SRC, "styles/page-globals.css"), ".rate-limit-pressure-row"],
+    [join(SRC, "styles/cards-charts.css"), ".live-dot"],
+  ]) {
+    assert.ok(rule(cssOf(path), selector), `${selector} must stay in ${relative(ROOT, path)}`);
+  }
+});
+
+test("status pills use Arco's Tag formula, not tinted borders", () => {
+  // The three provider-status surfaces (card pill, details health pill,
+  // summary-card link) ride the -1 tier with a transparent border. The
+  // transparent border lives in each surface's BASE rule; the state rules
+  // only override color + background, so the pins check them separately.
+  const pins = [
+    [
+      join(SRC, "pages/overview/ProviderStatusCard.svelte"),
+      ".provider-status-pill",
+      ".provider-status-pill.is-degraded",
+    ],
+    [
+      join(SRC, "pages/overview/ProviderStatusCardDetails.svelte"),
+      ".provider-status-health-state",
+      ".provider-status-health-state.is-degraded",
+    ],
+    [
+      join(SRC, "pages/overview/SummaryCards.svelte"),
+      ".provider-status-card-link",
+      ".provider-status-flag.is-degraded .provider-status-card-link",
+    ],
+  ];
+  for (const [path, base, state] of pins) {
+    const css = cssOf(path);
+    const baseBody = rule(css, base);
+    assert.ok(baseBody, `${base} must be styled in ${relative(ROOT, path)}`);
+    assert.equal(
+      decl(baseBody, "border"),
+      "1px solid transparent",
+      `${base} carries the Tag formula's transparent border`,
+    );
+    const stateBody = rule(css, state);
+    assert.ok(stateBody, `${state} must be styled`);
+    assert.equal(decl(stateBody, "background"), "var(--warning-bg)", state);
+    assert.equal(decl(stateBody, "color"), "var(--warning)", state);
+  }
+  // The whole-card washes are gone: the flag itself carries no background.
+  for (const css of [
+    cssOf(join(SRC, "pages/overview/SummaryCards.svelte")),
+  ]) {
+    assert.equal(rule(css, ".provider-status-flag.is-degraded"), null);
+    assert.equal(rule(css, ".provider-status-flag.is-healthy"), null);
+    assert.equal(rule(css, ".provider-status-flag.is-unhealthy"), null);
+  }
+});

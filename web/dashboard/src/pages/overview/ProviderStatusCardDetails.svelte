@@ -209,31 +209,29 @@
     display: inline-flex;
     align-items: center;
     padding: 1px 8px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    border: 1px solid transparent;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
   }
 
 
   /* Health palette: reads identically to the card's status pill (which keeps
-     its half of these rules in ProviderStatusCard.svelte). */
+     its half of these rules in ProviderStatusCard.svelte) — Arco's Tag
+     formula, the -1 ramp tier under a -6/-8 label. */
   .provider-status-health-state.is-healthy {
     color: var(--success);
-    border-color: color-mix(in srgb, var(--success) 45%, var(--border));
-    background: color-mix(in srgb, var(--success) 10%, transparent);
+    background: var(--success-bg);
   }
 
   .provider-status-health-state.is-degraded {
     color: var(--warning);
-    border-color: color-mix(in srgb, var(--warning) 48%, var(--border));
-    background: color-mix(in srgb, var(--warning) 26%, var(--bg-surface));
+    background: var(--warning-bg);
   }
 
   .provider-status-health-state.is-unhealthy {
     color: var(--danger);
-    border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
-    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    background: var(--danger-bg);
   }
 
 

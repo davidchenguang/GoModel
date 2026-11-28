@@ -113,11 +113,12 @@
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--danger) 90%, #fff 10%);
+  /* Ramp tier like primary's hover pair — no #fff mixing. */
+  background: var(--danger-hover);
 }
 
 .btn-danger:active:not(:disabled) {
-  background: color-mix(in srgb, var(--danger) 96%, #fff 4%);
+  background: var(--danger-active);
 }
 
 /* Filled variants use the same ring as everything else: the ring pixels

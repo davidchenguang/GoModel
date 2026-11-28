@@ -166,18 +166,20 @@
     align-self: center;
     width: 100%;
     max-width: 100%;
-    background: color-mix(in srgb, var(--warning) 10%, var(--bg-surface));
+    /* A system message is a role, not a warning — the base fill-2 bubble
+       carries it; the role label does the distinguishing. */
+    background: var(--fill-2);
   }
 
   .chat-message.role-error {
     align-self: flex-end;
-    border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
-    background: color-mix(in srgb, var(--danger) 10%, var(--bg-surface));
+    border-color: transparent;
+    background: var(--danger-bg);
   }
 
 
   .chat-message.role-error .chat-role {
-    color: color-mix(in srgb, var(--danger) 75%, var(--text-muted));
+    color: var(--danger);
   }
 
 
@@ -286,7 +288,8 @@
 
   .chat-message-copy.is-copied {
     color: var(--success);
-    border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+    background: var(--success-bg);
+    border-color: transparent;
   }
 
   /* Tool call footer on assistant bubbles */
@@ -433,8 +436,9 @@
 
   .chat-function-note.role-function-result {
     align-self: flex-start;
-    background: color-mix(in srgb, var(--success) 8%, transparent);
-    border-color: color-mix(in srgb, var(--success) 30%, var(--border));
+    background: var(--success-bg);
+    border-color: transparent;
+    color: var(--success);
   }
 
 

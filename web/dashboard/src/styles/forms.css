@@ -287,10 +287,10 @@
 .form-error {
   padding: 12px 12px;
   margin: 0;
-  border: 1px solid color-mix(in srgb, var(--danger) 42%, var(--border));
+  border: 1px solid transparent;
   border-radius: var(--radius-panel);
 
-  background: color-mix(in srgb, var(--danger) 10%, var(--bg-surface));
+  background: var(--danger-bg);
   color: var(--danger);
   font-size: 13px;
   font-weight: 600;
@@ -321,8 +321,16 @@
 }
 
 
+/* Invalid fields follow Arco's own error input (.arco-input-error): the
+   danger-light-1 fill replaces the border as the cue, border transparent.
+   Focus restores a solid danger-6 border, Arco's focus-error treatment. */
 :is(input, textarea, select)[aria-invalid="true"] {
-  border-color: color-mix(in srgb, var(--danger) 60%, var(--border));
+  border-color: transparent;
+  background-color: var(--danger-bg);
+}
+
+:is(input, textarea, select)[aria-invalid="true"]:hover:not(:disabled) {
+  background-color: var(--danger-bg-hover);
 }
 
 
@@ -487,12 +495,15 @@ textarea:hover:not(:disabled) {
   opacity: 0.72;
 }
 
+/* Rows whose model access is disabled stay neutral (Arco tables have no
+   danger-row concept); the disabled state is carried by the row's own
+   cell-level cue, not by tinting the whole row. */
 .data-table tr.model-access-disabled-row td {
-  background: color-mix(in srgb, var(--danger) 6%, var(--bg-surface));
+  color: var(--text-muted);
 }
 
 .data-table tr.model-access-disabled-row:hover td {
-  background: color-mix(in srgb, var(--danger) 10%, var(--bg-surface-hover));
+  background: var(--fill-1);
 }
 
 .workflow-section-head {

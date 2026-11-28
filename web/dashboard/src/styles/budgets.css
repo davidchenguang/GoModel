@@ -446,8 +446,11 @@
 }
 
 .budget-action-btn-warning {
+  /* Arco's secondary-warning button: warning-light-1 fill, warning label,
+     transparent border — mirrors .table-action-btn-danger's pair. */
   color: var(--warning);
-  border-color: color-mix(in srgb, var(--warning) 50%, var(--border));
+  background: var(--warning-bg);
+  border-color: transparent;
 }
 
 .budget-action-icon {

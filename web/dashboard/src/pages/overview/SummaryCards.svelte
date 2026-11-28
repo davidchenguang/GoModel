@@ -242,20 +242,22 @@
     grid-column: span 1;
   }
 
-  .provider-status-flag.is-healthy {
-    border-color: color-mix(in srgb, var(--success) 45%, var(--border));
-    background: color-mix(in srgb, var(--success) 10%, var(--bg-surface));
+  /* Status lives in the link pill (Arco Tag formula, -1 tier + transparent
+     border) — the card itself stays a plain bg-surface statistic like its
+     neighbours; Arco's Statistic never carries a state tint. */
+  .provider-status-flag.is-healthy .provider-status-card-link {
+    color: var(--success);
+    background: var(--success-bg);
   }
 
-  .provider-status-flag.is-degraded {
-    border-color: color-mix(in srgb, var(--warning) 48%, var(--border));
-    background: color-mix(in srgb, var(--warning) 26%, var(--bg-surface));
+  .provider-status-flag.is-degraded .provider-status-card-link {
+    color: var(--warning);
+    background: var(--warning-bg);
   }
 
-
-  .provider-status-flag.is-unhealthy {
-    border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
-    background: color-mix(in srgb, var(--danger) 10%, var(--bg-surface));
+  .provider-status-flag.is-unhealthy .provider-status-card-link {
+    color: var(--danger);
+    background: var(--danger-bg);
   }
 
   .provider-status-value {
@@ -263,20 +265,24 @@
   }
 
   .provider-status-card-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     margin: 0;
-    padding: 0;
+    min-height: 24px;
+    padding: 0 8px;
     background: transparent;
-    border: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
     color: var(--accent-strong, var(--accent));
     font: inherit;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 500;
     text-align: left;
     cursor: pointer;
   }
 
   .provider-status-card-link:hover {
-    color: var(--text);
     text-decoration: underline;
   }
 

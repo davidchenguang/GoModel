@@ -411,9 +411,13 @@
   background: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
+/* Search-hit bands for system/assistant turns stay neutral — a role is not
+   a status (system ≠ warning, assistant ≠ success), and the drawer's own
+   role labels carry the distinction. The user-turn variant keeps the
+   accent highlight (P12 family). */
 .conversation-body-highlight.conversation-system {
-  border-left-color: color-mix(in srgb, var(--warning) 70%, var(--border));
-  background: color-mix(in srgb, var(--warning) 10%, transparent);
+  border-left-color: var(--border-strong);
+  background: var(--fill-2);
 }
 
 .conversation-body-highlight.conversation-user {
@@ -422,8 +426,8 @@
 }
 
 .conversation-body-highlight.conversation-assistant {
-  border-left-color: color-mix(in srgb, var(--success) 65%, var(--border));
-  background: color-mix(in srgb, var(--success) 10%, transparent);
+  border-left-color: var(--border-strong);
+  background: var(--fill-2);
 }
 
 #interactions-drawer-content {

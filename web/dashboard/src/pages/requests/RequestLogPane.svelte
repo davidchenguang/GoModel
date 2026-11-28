@@ -345,7 +345,7 @@
   }
 
   .request-log-pane-block-head :global(.request-log-copy-btn.copy-feedback-btn-copied) {
-    background: color-mix(in srgb, var(--success) 18%, var(--bg-surface));
+    background: var(--success-bg);
   }
 
 
@@ -379,7 +379,9 @@
   }
 
   .request-log-pane-clickable-preview:hover {
-    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    /* Neutral hover affordance (Arco's fill layer) — the preview's own
+       content already carries the error colouring. */
+    background: var(--fill-2);
   }
 
 

@@ -172,7 +172,8 @@
   }
 
   .mcp-catalog-badge-danger {
-    border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+    border-color: transparent;
+    background: var(--danger-bg);
     color: var(--danger);
   }
 
