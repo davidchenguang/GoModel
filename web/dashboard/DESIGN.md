@@ -273,7 +273,7 @@ Arco 的 tag / alert 规则是 **level-1 做底 + 高等级做字**，而不是�
 | 提示条 | ✅ 成功 / 失败各一套彩色底 + 彩色描边 | **Arco Message**：中性浮层底（bg-popup）+ neutral-3 描边 + 正文色文字，**仅图标带状态色** | P5 已完成 |
 | 输入框 | ✅ 尺寸 / 圆角 / 14px 已达标（`forms.css`、`tables.css`、选择器、日期与弹窗输入）；焦点环已覆盖输入类 | — | P1 / P2 已完成 |
 | 表格单元格 | ✅ `padding: 9px var(--space-cell)`（水平 16px） | — | P1 已完成 |
-| 表头 | ✅ 14px / weight 500 / 不 uppercase / `text-muted`（`.data-table th`） | — | P1 已完成 |
+| 表头 | ✅ 14px / weight 500 / 不 uppercase / 文字 `text`（gray-10 全强度）/ 底 **neutral-2**（深 `#2E2E30` 比卡片亮、浅 `#F2F3F5`）（`.data-table th`，`.arco-table-th` 实测：此前误用页面底 bg-1，深色下表头呈"凹槽"） | — | P1 / P6 已完成 |
 | 状态标签 | ✅ 高 24px / `padding 0 8px` / 圆角 2px / 12px / weight 500（请求日志与 API 密钥两处状态徽章） | — | P1 已完成 |
 | 卡片 | ✅ 圆角 **4px** / padding **16px**（`.card` 走 `--space-card`；供应商状态卡同步 16px） | — | P3 已完成 |
 | 弹窗 | ✅ 圆角 **4px**；宽 440px（登录）/ 760px（编辑器），Arco 默认 520px | — | P3 已完成（宽度保留应用自身取舍） |
@@ -572,7 +572,7 @@ P5 后复测：svelte-check 零错误，1053 项测试通过（含新增的 Arco
 
 ## 10. 验收清单
 
-- [x] `npm run check` 零错误，`npm test` 通过（1053 项）
+- [x] `npm run check` 零错误，`npm test` 通过（1055 项）
 - [x] 守卫测试能复现历史缺陷：把 `--text-muted` 改回 `#6B7785`、`--success-text` 改回 success-6、把 `--chart-day-marker` 改回 `var(--text)`，三者各自报错
 - [x] 深浅两主题的组件取色已实测（按钮 / 徽标 / 状态胶囊 / 告警 / 表格 / 仪表条 / 工作流节点 / 图表色板）
 - [x] 深浅两主题 × 6 个关键页（概览 / 模型 / 请求日志 / 用量 / 预算 / 设置）共 12 张截图 —— 真实网关实例（`go build` + 种子数据 + Playwright）截图存 `.playwright-mcp/verify/`，关键取色程序化实测：焦点环浅 `rgb(7,44,166)` / 深 `rgb(147,190,255)`、深色 toast 底为不透明 `color(srgb 0.16 0.27 0.19)`、移动端操作列 72px 恰容两颗 32px 按钮、uppercase 0 处、字族仅 2 token
@@ -587,6 +587,7 @@ P5 后复测：svelte-check 零错误，1053 项测试通过（含新增的 Arco
 - [x] P4：全应用零个 `text-transform: uppercase`（守卫测试断言）；`--font-sans` 含 CJK 字族、`--font-mono` 落地，15 处引用真正解析；表单控件改为继承字体栈，页面无 Arial 残留；字体守卫测试（`tests/fonts.test.js`）能复现回归：注入 `text-transform: uppercase` 或硬编码字栈报错
 - [x] 浏览器实测（Playwright，真实构建产物）：概览页 104 个不同样式的元素中越界间距为 0；`.card` 圆角 4px / padding 16px，`.nav-item` 圆角 2px，`.live-dot` 50%，`.chart-container` 圆角 4px / padding 24px；深浅两主题均正常
 - [x] P5：严格对齐 Arco 编译产物（@arco-design/web-react@2.66.0）——复选框 14×14 / fill-3 边框 / primary-6 勾选、开关 40×24 + 16px 旋钮 / fill-4 关闭轨 / primary-6 开启轨、按钮字重 400 + 填充按钮透明描边 + 22px 行高、`body` 14px / 1.5715、提示条改中性 Message 取色；两处状态色偏离与提示条的浮层圆角登记在 §7 #13–#16；新增 `tests/arcoConformance.test.js`（9 项）锁住这些度量，能复现回归（把复选框改成 16px 即报错）
+- [x] P6：表头底色对齐 `.arco-table-th` 实测（`background-color: var(--color-neutral-2)`、文字 `rgb(var(--gray-10))` 全强度）——此前误把页面底 bg-1 刷进表头，深色下比卡片**暗**一档、呈"凹槽"，Arco 的 neutral-2 比卡片**亮**一档；真实网关实测：深 `rgb(46,46,48)`（#2E2E30）/ 浅 `rgb(242,243,245)`（#F2F3F5），文字浅色 `rgb(29,33,41)` = gray-10 原值；守卫测试增至 11 项（表头 neutral-2 底 + 全强度文字）
 
 ---
 

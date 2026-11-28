@@ -30,6 +30,7 @@ const FORMS = readFileSync(join(SRC, "styles/forms.css"), "utf8");
 const BUTTONS = readFileSync(join(SRC, "styles/buttons.css"), "utf8");
 const BASE = readFileSync(join(SRC, "styles/base.css"), "utf8");
 const THEMES = readFileSync(join(SRC, "styles/themes.css"), "utf8");
+const TABLES = readFileSync(join(SRC, "styles/tables.css"), "utf8");
 const FLASH = readFileSync(
   join(SRC, "lib/components/organisms/FlashMessages.svelte"),
   "utf8",
@@ -260,6 +261,20 @@ test("the toast is Arco's Message: neutral surface, coloured icon", () => {
     // The status hue belongs to the icon, not the surface.
     assert.doesNotMatch(decl(body, "background") || "", /success|danger/);
   }
+});
+
+test("the table header is Arco's neutral-2 band with full-strength text", () => {
+  const body = rule(TABLES, ".data-table th");
+  assert.ok(body, "tables.css must define .data-table th");
+  // .arco-table-th { color: rgb(var(--gray-10)); background-color:
+  // var(--color-neutral-2); font-weight: 500 }. Gray-10 IS text-1, so the
+  // header text is full-strength, not muted — and neutral-2 sits LIGHTER
+  // than the card in dark (#2E2E30 over bg-2), the opposite direction of
+  // the page color, which read as a trench cut into the card.
+  assert.equal(decl(body, "background"), "var(--neutral-2)");
+  assert.equal(decl(body, "color"), "var(--text)");
+  assert.equal(decl(body, "font-weight"), "500");
+  assert.equal(decl(body, "font-size"), "14px");
 });
 
 test("status badges never wrap their label", () => {

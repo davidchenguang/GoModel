@@ -71,8 +71,13 @@ textarea:disabled,
   padding: 12px var(--space-cell);
   font-weight: 500;
   font-size: 14px;
-  color: var(--text-muted);
-  background: var(--bg);
+  /* Arco's own table header (.arco-table-th): text at gray-10 (= text-1,
+     full-strength — not muted) over a neutral-2 fill. Neutral-2 is LIGHTER
+     than the card in dark (#2E2E30 over bg-2 #232324) and a grey tint in
+     light (#F2F3F5 over white); painting the page color here instead made
+     the header read as a trench cut into the card. */
+  color: var(--text);
+  background: var(--neutral-2);
   border-bottom: 1px solid var(--border);
 
 }
