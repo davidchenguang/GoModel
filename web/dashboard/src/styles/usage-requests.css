@@ -44,7 +44,7 @@
   -webkit-appearance: none;
   height: 32px;
   padding: 0 36px 0 12px;
-  background-color: var(--bg-surface);
+  background-color: var(--fill-2);
   background-image:
     linear-gradient(45deg, transparent 50%, currentcolor 50%),
     linear-gradient(135deg, currentcolor 50%, transparent 50%);
@@ -53,7 +53,7 @@
     calc(100% - 12px) 50%;
   background-repeat: no-repeat;
   background-size: 5px 5px;
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
   color: var(--text);
   font-size: 14px;
@@ -211,31 +211,34 @@
 
   padding: 0 8px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--border);
+  /* Arco Tag: the default is a fill-2 chip; status variants tint the -1
+     solid and drop the border. */
+  border: 1px solid transparent;
 
   font-size: 12px;
   font-weight: 500;
-  background: var(--bg-surface);
+  background: var(--fill-2);
+  color: var(--text);
 }
 
 
 .request-log-status-badge.status-success {
-  color: var(--success);
-  border-color: color-mix(in srgb, var(--success) 50%, var(--border));
+  color: var(--success-text);
+  background: var(--success-bg);
 }
 
 .request-log-status-badge.status-warning {
-  color: var(--warning);
-  border-color: color-mix(in srgb, var(--warning) 50%, var(--border));
+  color: var(--warning-text);
+  background: var(--warning-bg);
 }
 
 .request-log-status-badge.status-error {
-  color: var(--danger);
-  border-color: color-mix(in srgb, var(--danger) 50%, var(--border));
+  color: var(--danger-text);
+  background: var(--danger-bg);
 }
 
 .request-log-status-badge.status-neutral {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .request-log-status-badge.status-unknown {

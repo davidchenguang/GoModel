@@ -18,18 +18,27 @@
   justify-content: flex-end;
 }
 
+/* Arco's Input spec (.arco-input): a fill-2 resting field with a
+   transparent 1px border, hover fill-3, focus bg-2 + primary-6 border —
+   the grey fill IS the field's boundary; there is no outline until focus.
+   Applies to every text-like input (see forms.css for textarea / .form-input
+   and the shared :focus rule). */
 input:is([type="text"], [type="password"], [type="date"], [type="number"]) {
   width: 100%;
   height: 32px;
   padding: 0 12px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
+  background: var(--fill-2);
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
   color: var(--text);
   font-size: 14px;
 
   font-family: inherit;
   outline: none;
+}
+
+input:is([type="text"], [type="password"], [type="date"], [type="number"]):hover:not(:disabled) {
+  background: var(--fill-3);
 }
 
 /* Shared disabled look for every text-like form control, so a read-only
@@ -105,7 +114,9 @@ textarea:disabled,
 }
 
 .data-table tr:hover td {
-  background: var(--bg-surface-hover);
+  /* Arco's row hover (.arco-table-hover .arco-table-tr:hover .arco-table-td):
+     fill-1, one step subtler than the neutral-2 fill-2 surfaces. */
+  background: var(--fill-1);
 }
 
 
@@ -134,10 +145,11 @@ td.col-price {
 
 
 .provider-badge {
+  /* Arco's default Tag: fill-2 surface, transparent border, text-1. */
   display: inline-block;
   padding: 2px 12px;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: var(--fill-2);
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
   font-size: 12px;
 
@@ -207,14 +219,15 @@ td.col-price {
   gap: 8px;
   /* Fixed 32px height (the app-wide control height, same as .btn) with
      horizontal padding only — the 4px grid has no vertical padding to
-     give a table-row button, and .table-icon-btn next to it is 32px too. */
+     give a table-row button, and .table-icon-btn next to it is 32px too.
+     Fill/colors follow Arco's secondary button, like .btn. */
   height: 32px;
   padding: 0 12px;
-  background: var(--bg);
+  background: var(--secondary-btn);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
-  color: var(--text);
+  color: var(--text-secondary);
   font-size: 12px;
   font-family: inherit;
 
@@ -229,7 +242,11 @@ td.col-price {
 }
 
 .table-action-btn:hover:not(:disabled) {
-  background: var(--bg-surface-hover);
+  background: var(--secondary-btn-hover);
+}
+
+.table-action-btn:active:not(:disabled) {
+  background: var(--secondary-btn-active);
 }
 
 .table-action-btn:disabled {
@@ -241,8 +258,16 @@ td.col-price {
 
 
 .table-action-btn-danger {
+  /* Arco's secondary danger: danger-light-1 fill, danger text, transparent
+     border. */
   color: var(--danger);
-  border-color: color-mix(in srgb, var(--danger) 50%, var(--border));
+  background: color-mix(in srgb, var(--danger) 20%, transparent);
+  border-color: transparent;
+}
+
+.table-action-btn-danger:hover:not(:disabled) {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 35%, transparent);
 }
 
 .table-action-btn-active {

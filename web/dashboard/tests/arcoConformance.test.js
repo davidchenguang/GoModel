@@ -192,12 +192,20 @@ test("--switch-track carries Arco's fill-4 in both themes", () => {
     (m) => m[1].trim(),
   );
   assert.equal(values.length, 2, "both themes define the switch track");
-  // Light: Arco's fill-4 is neutral-4 (#C9CDD4). Dark: a translucent white.
-  assert.ok(values.includes("var(--neutral-4)"), values.join(" | "));
-  assert.ok(
-    values.includes("rgba(255, 255, 255, 0.16)"),
-    values.join(" | "),
+  // Arco's fill-4 through the fill layer: light neutral-4 (#C9CDD4), dark a
+  // translucent white.
+  assert.ok(values.every((v) => v === "var(--fill-4)"), values.join(" | "));
+});
+
+test("the dark border is Arco's border-2, not the legacy --color-border", () => {
+  // Arco's tables, messages and dropdowns all separate with neutral-3
+  // (dark #484849). #333335 is Arco's legacy --color-border token, consumed
+  // by no 2.x component — it must not come back as the app's border.
+  const dark = stripComments(
+    THEMES.slice(0, THEMES.indexOf('[data-theme="light"]')),
   );
+  assert.ok(/--border:\s*var\(--neutral-3\)/.test(dark));
+  assert.ok(!/#333335/.test(dark));
 });
 
 test("buttons keep Arco's weight, height, padding and line height", () => {
@@ -275,6 +283,109 @@ test("the table header is Arco's neutral-2 band with full-strength text", () => 
   assert.equal(decl(body, "color"), "var(--text)");
   assert.equal(decl(body, "font-weight"), "500");
   assert.equal(decl(body, "font-size"), "14px");
+});
+
+test("inputs are Arco's fill fields, not bordered boxes", () => {
+  // .arco-input { border: 1px solid transparent; background-color:
+  // var(--color-fill-2) } — the grey fill IS the field's boundary. Hover
+  // deepens to fill-3, focus clears to bg-2 with a primary-6 border.
+  const input = rule(TABLES, 'input:is([type="text"], [type="password"], [type="date"], [type="number"])');
+  assert.ok(input, "tables.css must style the text inputs");
+  assert.equal(decl(input, "background"), "var(--fill-2)");
+  assert.equal(decl(input, "border"), "1px solid transparent");
+
+  const formInput = rule(FORMS, ".form-input");
+  assert.equal(decl(formInput, "background"), "var(--fill-2)");
+  assert.equal(decl(formInput, "border"), "1px solid transparent");
+
+  const hover = rule(TABLES, 'input:is([type="text"], [type="password"], [type="date"], [type="number"]):hover:not(:disabled)');
+  assert.equal(decl(hover, "background"), "var(--fill-3)");
+
+  const focus = rule(
+    FORMS,
+    ':is(input:not([type="checkbox"], [type="radio"]), textarea, select):focus',
+  );
+  assert.equal(decl(focus, "border-color"), "var(--primary)");
+  // .arco-input:focus { background-color: var(--color-bg-2) }
+  assert.equal(decl(focus, "background-color"), "var(--bg-surface)");
+});
+
+test("default buttons are Arco's secondary, not page-colored boxes", () => {
+  // .arco-btn-secondary { background-color: var(--color-secondary);
+  // color: var(--color-text-2); border: 1px solid transparent }
+  const btn = rule(BUTTONS, ".btn");
+  assert.equal(decl(btn, "background"), "var(--secondary-btn)");
+  assert.equal(decl(btn, "color"), "var(--text-secondary)");
+  assert.equal(decl(btn, "border"), "1px solid transparent");
+
+  const hover = rule(BUTTONS, ".btn:hover:not(:disabled)");
+  assert.equal(decl(hover, "background"), "var(--secondary-btn-hover)");
+  const active = rule(BUTTONS, ".btn:active:not(:disabled)");
+  assert.equal(decl(active, "background"), "var(--secondary-btn-active)");
+
+  const rowBtn = rule(TABLES, ".table-action-btn");
+  assert.equal(decl(rowBtn, "background"), "var(--secondary-btn)");
+  assert.equal(decl(rowBtn, "border"), "1px solid transparent");
+});
+
+test("the table row hover is Arco's fill-1", () => {
+  // .arco-table-hover .arco-table-tr:hover .arco-table-td {
+  //   background-color: var(--color-fill-1) }
+  const hover = rule(TABLES, ".data-table tr:hover td");
+  assert.ok(hover, "tables.css must style the row hover");
+  assert.equal(decl(hover, "background"), "var(--fill-1)");
+});
+
+test("the sidebar follows Arco's Menu, with no solid-primary pill", () => {
+  // .arco-menu-*-item { color: text-2 (light) / text-4 (dark) }, hover and
+  // selected both fill-2; selected text is primary-6 (light) / white-0.9
+  // (dark) at weight 500. Arco's menu never paints a primary-6 block.
+  const SIDEBAR = readFileSync(
+    join(SRC, "lib/components/organisms/Sidebar.svelte"),
+    "utf8",
+  );
+  const item = rule(SIDEBAR, ".nav-item");
+  assert.equal(decl(item, "color"), "var(--menu-item-text)");
+  const hover = rule(SIDEBAR, ".nav-item:hover");
+  assert.equal(decl(hover, "background"), "var(--fill-2)");
+  assert.equal(decl(hover, "color"), undefined);
+  const active = rule(SIDEBAR, ".nav-item.active");
+  assert.equal(decl(active, "background"), "var(--fill-2)");
+  assert.equal(decl(active, "color"), "var(--menu-selected-text)");
+  assert.equal(decl(active, "font-weight"), "500");
+
+  // The theme tokens behind the menu: dark items rest at text-4 with a
+  // white-0.9 selected label; light items at neutral-8 with primary-6.
+  const dark = THEMES.slice(0, THEMES.indexOf('[data-theme="light"]'));
+  const light = THEMES.slice(THEMES.indexOf('[data-theme="light"]'));
+  assert.match(dark, /--menu-item-text:\s*rgba\(255, 255, 255, 0\.3\)/);
+  assert.match(dark, /--menu-selected-text:\s*var\(--text\)/);
+  assert.match(light, /--menu-item-text:\s*var\(--neutral-8\)/);
+  assert.match(light, /--menu-selected-text:\s*var\(--primary\)/);
+});
+
+test("popup and modal surfaces split like Arco's bg tokens", () => {
+  // --color-bg-popup is bg-5 (dark #373739) for Message/dropdown/tooltip,
+  // while .arco-modal paints bg-3 — two different surfaces, two tokens.
+  const dark = THEMES.slice(0, THEMES.indexOf('[data-theme="light"]'));
+  assert.match(dark, /--bg-popup:\s*var\(--bg-5\)/);
+  assert.match(dark, /--bg-modal:\s*var\(--bg-3\)/);
+  assert.match(dark, /--mask:\s*rgba\(23, 23, 26, 0\.6\)/);
+  const light = THEMES.slice(THEMES.indexOf('[data-theme="light"]'));
+  assert.match(light, /--mask:\s*rgba\(29, 33, 41, 0\.6\)/);
+});
+
+test("status chips are Arco's Tags: -1 solid fill, transparent border", () => {
+  for (const kind of ["active", "inactive"]) {
+    const body = rule(PAGE_GLOBALS, `.auth-key-status-${kind}`);
+    assert.ok(body, `.auth-key-status-${kind} must exist`);
+    assert.equal(decl(body, "border"), "1px solid transparent");
+  }
+  // The dark tints are Arco's own -1 ramp solids, not mixes.
+  const dark = THEMES.slice(0, THEMES.indexOf('[data-theme="light"]'));
+  assert.match(dark, /--success-bg:\s*var\(--success-1\)/);
+  assert.match(dark, /--warning-bg:\s*var\(--warning-1\)/);
+  assert.match(dark, /--danger-bg:\s*var\(--danger-1\)/);
 });
 
 test("status badges never wrap their label", () => {

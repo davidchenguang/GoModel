@@ -64,7 +64,7 @@
   .playground-composer-input {
     min-height: 56px;
     max-height: 30vh;
-    background: var(--bg);
+    background: var(--fill-2);
     font-size: 13px;
     line-height: 1.5;
     field-sizing: content;

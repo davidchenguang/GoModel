@@ -63,15 +63,16 @@
 
 
 .auth-key-status-active {
+  /* Arco status tag: text over the -1 solid, border transparent. */
   background: var(--success-bg);
-  border: 1px solid color-mix(in srgb, var(--success) 30%, var(--border));
+  border: 1px solid transparent;
   color: var(--success-text);
 }
 
 
 .auth-key-status-inactive {
   background: var(--danger-bg);
-  border: 1px solid color-mix(in srgb, var(--danger) 30%, var(--border));
+  border: 1px solid transparent;
   color: var(--danger-text);
 }
 
@@ -154,7 +155,7 @@
 
 .copy-feedback-btn-copied {
   background: var(--success-bg);
-  border-color: color-mix(in srgb, var(--success) 40%, var(--border));
+  border-color: transparent;
   color: var(--success-text);
 }
 

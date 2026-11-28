@@ -1,6 +1,8 @@
 .model-editor {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
+  /* Modal surface (Arco Modal: bg-3, no border) — this class is the dialog
+     card for every editor dialog. */
+  background: var(--bg-modal);
+  border: 1px solid transparent;
   border-radius: var(--radius-panel);
   padding: var(--space-block);
   margin-bottom: 16px;
@@ -15,12 +17,12 @@
   min-height: 24px;
   padding: 0 12px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background: var(--bg);
+  /* Arco's blue Tag: primary-1 fill, primary-6 text, transparent border. */
+  border: 1px solid transparent;
+  background: var(--primary-1);
   color: var(--primary-text);
   font-size: 11px;
   font-weight: 600;
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
 
 }
 
@@ -62,9 +64,10 @@
   gap: 8px;
   padding: 8px 12px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
+  /* Arco's secondary button fill (like .btn / .table-action-btn). */
+  border: 1px solid transparent;
+  background: var(--secondary-btn);
+  color: var(--text-secondary);
   font-size: 12px;
   font-family: inherit;
   cursor: pointer;
@@ -76,7 +79,7 @@
 }
 
 .alias-toggle:hover:not(:disabled) {
-  background: var(--bg-surface-hover);
+  background: var(--secondary-btn-hover);
 }
 
 .alias-toggle:disabled {
@@ -156,9 +159,8 @@
   gap: 16px;
 }
 
-.auth-key-editor {
-  background: color-mix(in srgb, var(--bg-surface) 82%, var(--bg) 18%);
-}
+/* The auth-key editor card is the plain modal surface (Arco Modal: bg-3,
+   flat — no per-form tint). */
 
 .form-grid {
   display: grid;
@@ -329,15 +331,18 @@
 }
 
 /* Inputs share the Arco control spec with .btn: 32px tall, 14px text, 2px
-   radius. Focus is a primary border plus a 2px outer ring of --primary-ring
-   (primary-8 in both themes — see themes.css). The ring lives on the element
-   itself — no scrollbar side effects, and :focus (not :focus-visible) is
+   radius. Focus is Arco's: the border turns primary-6 AND the fill clears
+   to bg-2 (.arco-input:focus), plus our 2px outer ring of --primary-ring
+   (primary-8 in both themes — see themes.css; the ring replaces Arco's own
+   ~1.6:1 halo, DESIGN.md §7 #11). The ring lives on the element itself —
+   no scrollbar side effects, and :focus (not :focus-visible) is
    intentional: text fields take focus on click, and keyboard users already
    see the border change. Checkboxes and radios are excluded — they are
    click-toggled, so :focus would paint a ring on every click; the global
    :focus-visible fallback still covers keyboard focus for them. */
 :is(input:not([type="checkbox"], [type="radio"]), textarea, select):focus {
   border-color: var(--primary);
+  background-color: var(--bg-surface);
 
   outline: 2px solid var(--primary-ring);
   outline-offset: 0;
@@ -417,9 +422,9 @@ textarea {
   min-height: 60px;
   resize: vertical;
   padding: 8px 12px;
-  background: var(--bg-surface);
+  background: var(--fill-2);
 
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
   color: var(--text);
   font-size: 14px;
@@ -427,17 +432,25 @@ textarea {
   outline: none;
 }
 
+textarea:hover:not(:disabled) {
+  background: var(--fill-3);
+}
+
 .form-input {
   width: 100%;
   height: 32px;
   padding: 0 12px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
+  background: var(--fill-2);
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
   color: var(--text);
   font-size: 14px;
   font-family: inherit;
   outline: none;
+}
+
+.form-input:hover:not(:disabled) {
+  background: var(--fill-3);
 }
 
 .form-actions {

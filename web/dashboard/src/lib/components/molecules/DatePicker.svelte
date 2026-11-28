@@ -146,8 +146,8 @@
     gap: 8px;
     height: 32px;
     padding: 0 12px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border);
+    background: var(--fill-2);
+    border: 1px solid transparent;
     border-radius: var(--radius-control);
 
     color: var(--text);
@@ -161,7 +161,7 @@
 
 
   .date-picker-trigger:hover {
-    background: var(--bg-surface-hover);
+    background: var(--fill-3);
   }
 
   .date-picker-trigger svg {
@@ -184,8 +184,8 @@
     right: 0;
     z-index: 100;
     display: flex;
-    background: var(--bg-surface);
-    border: 1px solid var(--border);
+    background: var(--bg-popup);
+    border: 1px solid var(--fill-3);
 
     border-radius: var(--radius-panel);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);

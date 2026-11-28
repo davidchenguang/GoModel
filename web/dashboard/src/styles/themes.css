@@ -100,9 +100,40 @@
   --bg: var(--bg-1);
   --bg-surface: var(--bg-2);
   --bg-surface-hover: var(--bg-3);
-  --bg-popup: var(--bg-3);
-  --border: #333335;
-  --border-strong: var(--neutral-3);
+  /* Popup surfaces (P6): Arco's --color-bg-popup resolves to bg-5 in dark —
+     Message, dropdowns and tooltips all sit on #373739 — while Modal is its
+     own spec (.arco-modal { background-color: var(--color-bg-3) }), so the
+     two get separate tokens. Light is white either way. */
+  --bg-popup: var(--bg-5);
+  --bg-modal: var(--bg-3);
+  /* Arco's border-2 in dark: neutral-3 #484849 — the separator Arco's own
+     tables, messages and dropdowns paint. (#333335 was an unsourced pick:
+     it equals Arco's legacy --color-border token, which no 2.x component
+     consumes.) */
+  --border: var(--neutral-3);
+  /* Arco's fill ramp (P6) — translucent white in dark. Fill surfaces: input
+     resting state, hover fills, menu pills, table row hover (fill-1). */
+  --fill-1: rgba(255, 255, 255, 0.04);
+  --fill-2: rgba(255, 255, 255, 0.08);
+  --fill-3: rgba(255, 255, 255, 0.12);
+  --fill-4: rgba(255, 255, 255, 0.16);
+  /* Arco's secondary-button ramp (P6): dark uses gray-based translucents
+     (--color-secondary: rgba(gray-9,.08) etc.), NOT the white fill ramp. */
+  --secondary-btn: rgba(223, 223, 223, 0.08);
+  --secondary-btn-hover: rgba(197, 197, 197, 0.16);
+  --secondary-btn-active: rgba(171, 171, 172, 0.24);
+  /* Text tier between --text and --text-muted: Arco's text-2, the color of
+     secondary-button labels and (light) menu items. */
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  /* Sidebar menu (Arco Menu dark): items rest at text-4, hover and selected
+     both take a fill-2 pill; selected text jumps to white-0.9. */
+  --menu-item-text: rgba(255, 255, 255, 0.3);
+  --menu-selected-text: var(--text);
+  /* Modal mask (.arco-modal-mask → --color-mask-bg). */
+  --mask: rgba(23, 23, 26, 0.6);
+  /* --border-strong is Arco's border-3 (neutral-4), one step past the
+     border-2 separators above — the hover tier of outlined controls. */
+  --border-strong: var(--neutral-4);
   --text: rgba(255, 255, 255, 0.9);
   --text-muted: rgba(255, 255, 255, 0.7);
   --text-disabled: rgba(255, 255, 255, 0.3);
@@ -142,18 +173,21 @@
   --primary-ring: var(--primary-8);
   --success: var(--success-6);
   --success-text: var(--success-7);
-  /* Status tints are OPAQUE: composited over --bg-popup (the overlay
-     surface) so page content cannot bleed through the flash toasts, which
-     float above the page at z-index 120. The mix lands within a couple of
-     RGB points of the old translucent-over-surface result, so pills and
-     alerts on opaque surfaces look unchanged. */
-  --success-bg: color-mix(in srgb, var(--success-6) 18%, var(--bg-popup));
+  /* Status tints (P6): Arco's status tags paint text level-6 over the -1
+     ramp solid with a transparent border (.arco-tag-checked.arco-tag-red →
+     red-1 / red-6). The -1 solids are opaque, so page content cannot bleed
+     through badges, pills and alerts — which float above the page. Light
+     already used the literal -1 values; dark now does too. Alerts
+     technically get Arco's translucent status-6-20% formula in dark, but
+     the two land within a few RGB points of each other; one formula keeps
+     the tint readable everywhere (see DESIGN.md §7). */
+  --success-bg: var(--success-1);
   --warning: var(--warning-6);
   --warning-text: var(--warning-7);
-  --warning-bg: color-mix(in srgb, var(--warning-6) 18%, var(--bg-popup));
+  --warning-bg: var(--warning-1);
   --danger: var(--danger-6);
   --danger-text: var(--danger-7);
-  --danger-bg: color-mix(in srgb, var(--danger-6) 18%, var(--bg-popup));
+  --danger-bg: var(--danger-1);
   --link: var(--primary-text);
   /* Categorical channel — the "currently executing" workflow node and the
      provider-scope hue. Cyan-6 in dark mode reads at 9.8:1 on the page. */
@@ -161,11 +195,9 @@
   /* Toggle knobs stay light in both themes: they are physical affordances,
      not text, so they must not follow the fill/text contrast token. */
   --switch-thumb: #ffffff;
-  /* The OFF track of every switch. Arco paints it with fill-4
-     (.arco-switch { background-color: var(--color-fill-4) }); the dark
-     theme's fill-4 is a translucent white over the page, so it is spelled
-     out rather than aliased to the neutral ramp. */
-  --switch-track: rgba(255, 255, 255, 0.16);
+  /* The OFF track of every switch: Arco's fill-4
+     (.arco-switch { background-color: var(--color-fill-4) }). */
+  --switch-track: var(--fill-4);
   /* Disabled controls: one opacity for the whole app, so "disabled" looks the
      same on a button, a table row action, and a select. WCAG exempts
      disabled controls from the contrast requirement. */
@@ -207,8 +239,9 @@
   --chart-grid: #2a2a2b;
   --chart-text: #b9b9b9;
   --chart-day-marker: #e8e8e8;
-  --chart-tooltip-bg: #232324;
-  --chart-tooltip-border: #333335;
+  /* Popup-surface literals for Chart.js (dark bg-5 / neutral-3). */
+  --chart-tooltip-bg: #373739;
+  --chart-tooltip-border: #484849;
   --chart-tooltip-text: #e8e8e8;
   --sidebar-width: 240px;
   /* Radius scale (DESIGN.md §5, P3). Arco's compiled tokens are
@@ -310,7 +343,25 @@
   --bg: var(--neutral-1);
   --bg-surface: var(--bg-1);
   --bg-surface-hover: var(--neutral-2);
-  --bg-popup: var(--bg-1);
+  /* Popup surfaces (P6) — see the dark theme's note. Light bg-3/bg-5 are
+     both white, so the split changes nothing here. */
+  --bg-popup: var(--bg-5);
+  --bg-modal: var(--bg-3);
+  /* Arco's fill ramp (P6): the neutral ramp as-is in light. */
+  --fill-1: var(--neutral-1);
+  --fill-2: var(--neutral-2);
+  --fill-3: var(--neutral-3);
+  --fill-4: var(--neutral-4);
+  /* Secondary-button ramp: neutral-2/3/4 (--color-secondary et al.). */
+  --secondary-btn: var(--neutral-2);
+  --secondary-btn-hover: var(--neutral-3);
+  --secondary-btn-active: var(--neutral-4);
+  --text-secondary: var(--neutral-8);
+  /* Sidebar menu (Arco Menu light): items at text-2, selected pill fill-2
+     with primary-6 text. */
+  --menu-item-text: var(--neutral-8);
+  --menu-selected-text: var(--primary);
+  --mask: rgba(29, 33, 41, 0.6);
   --border: var(--neutral-3);
   --border-strong: var(--neutral-4);
   --text: var(--neutral-10);
@@ -352,7 +403,7 @@
   --category-1: var(--cyan-9);
   --switch-thumb: #ffffff;
   /* Arco's fill-4 (#C9CDD4) — the OFF track of every switch. */
-  --switch-track: var(--neutral-4);
+  --switch-track: var(--fill-4);
   --disabled-opacity: 0.45;
   /* Light slices are pale, so their labels are dark. */
   --meter-label: #17171a;

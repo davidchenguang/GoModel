@@ -224,7 +224,7 @@
 
   .playground-media-form textarea {
     max-height: 30vh;
-    background: var(--bg);
+    background: var(--fill-2);
     line-height: 1.5;
     field-sizing: content;
   }

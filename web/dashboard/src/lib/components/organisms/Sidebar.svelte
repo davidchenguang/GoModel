@@ -381,6 +381,11 @@
     flex: 1;
   }
 
+/* Arco Menu (.arco-menu-dark / -light): items rest at a dim tier (dark
+   text-4, light text-2) and base weight 400; hover and selected both take
+   a fill-2 pill; the selected item jumps to white-0.9 (dark) / primary-6
+   (light) at weight 500. There is no solid-primary pill anywhere in Arco's
+   menu. */
 .nav-item {
     display: flex;
 
@@ -388,23 +393,23 @@
     gap: 12px;
     padding: 8px 12px;
     border-radius: var(--radius-control);
-    color: var(--text-muted);
+    color: var(--menu-item-text);
     text-decoration: none;
     font-size: 14px;
 
-    font-weight: 500;
+    font-weight: 400;
     transition: all 0.15s;
   }
 
 .nav-item:hover {
-    background: var(--bg-surface-hover);
-    color: var(--text);
+    background: var(--fill-2);
   }
 
 
 .nav-item.active {
-    background: var(--primary);
-    color: var(--on-fill);
+    background: var(--fill-2);
+    color: var(--menu-selected-text);
+    font-weight: 500;
   }
 
 /* Anchors the notification dot, which sits over the icon when the sidebar is

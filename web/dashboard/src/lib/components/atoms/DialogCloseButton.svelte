@@ -38,8 +38,8 @@
     min-width: 32px;
     height: 32px;
     padding: 0;
-    background: var(--bg);
-    border: 1px solid var(--border);
+    background: var(--secondary-btn);
+    border: 1px solid transparent;
     border-radius: var(--radius-control);
     color: var(--text-muted);
     cursor: pointer;

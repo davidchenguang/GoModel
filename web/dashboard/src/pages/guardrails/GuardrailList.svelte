@@ -204,11 +204,11 @@
     display: inline-flex;
     align-items: center;
     padding: 2px 8px;
-    border: 1px solid var(--border);
+    border: 1px solid transparent;
 
     border-radius: var(--radius-control);
-    background: var(--bg);
-    color: var(--text-muted);
+    background: var(--fill-2);
+    color: var(--text);
     font-size: 9px;
     font-weight: 800;
     white-space: nowrap;

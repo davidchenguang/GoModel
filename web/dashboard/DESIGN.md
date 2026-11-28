@@ -164,7 +164,7 @@
 |---|---|---|---|
 | `--bg` | `#F7F8FA` | gray-1（页面底） | — |
 | `--bg-surface` | `#FFFFFF` | bg-1（卡片 / 输入框 / 弹层） | — |
-| `--bg-surface-hover` | `#F2F3F5` | gray-2（行悬停 / 悬浮底） | — |
+| `--bg-surface-hover` | `#F2F3F5` | gray-2（卡片内悬浮底；表格行悬停用 fill-1，见 §5） | — |
 | `--border` | `#E5E6EB` | gray-3 / border-2（分隔线、卡片描边） | — |
 | `--border-strong` | `#C9CDD4` | gray-4 / border-3（输入框描边） | 1.59:1（见 §7） |
 | `--text` | `#1D2129` | gray-10 / text-1 | 16.13:1 on surface |
@@ -190,6 +190,13 @@
 | `--category-1` | `#03616C` | cyan-9（分类编码，见 §7） | 6.74:1 on 页面底 |
 | `--meter-label` | `#17171A` | 仪表条切片上的文字 | 5.57:1 on 未命中切片 |
 | `--switch-thumb` | `#FFFFFF` | 开关旋钮 | — |
+| `--fill-1..4` | `#F7F8FA / #F2F3F5 / #E5E6EB / #C9CDD4` | Arco fill 色阶（P6）：fill-1 行悬停、fill-2 输入/菜单/标签底、fill-3 悬停加深、fill-4 开关关闭轨 | — |
+| `--secondary-btn(-hover/-active)` | `#F2F3F5 / #E5E6EB / #C9CDD4` | Arco `--color-secondary` 阶（次级按钮） | — |
+| `--text-secondary` | `#4E5969` | text-2（次级按钮文字、菜单项） | 7.55:1 on surface |
+| `--menu-item-text` | `#4E5969` | 菜单静止项 text-2 | 7.55:1 on surface |
+| `--menu-selected-text` | `#165DFF` | 菜单选中项 primary-6 | 5.19:1 |
+| `--bg-popup` / `--bg-modal` | `#FFFFFF` / `#FFFFFF` | Arco bg-5（浮层）/ bg-3（弹窗），浅色同为白 | — |
+| `--mask` | `rgba(29,33,41,.6)` | `--color-mask-bg` | — |
 
 ### 4.3 深色模式语义 token
 
@@ -198,8 +205,8 @@
 | `--bg` | `#17171A` | — |
 | `--bg-surface` | `#232324` | — |
 | `--bg-surface-hover` | `#2A2A2B` | — |
-| `--border` | `#333335` | — |
-| `--border-strong` | `#484849` | — |
+| `--border` | `#484849` | neutral-3 / border-2（P6：修正无出处的 #333335） |
+| `--border-strong` | `#5F5F60` | neutral-4 / border-3 |
 | `--text` | `rgba(255,255,255,.9)` | 12.93:1 on surface |
 | `--text-muted` | `rgba(255,255,255,.7)` | 8.36:1 on surface |
 | `--text-disabled` | `rgba(255,255,255,.3)` | 豁免 |
@@ -212,17 +219,24 @@
 | `--on-dark-fill` | `#FFFFFF` | 深色实底上的文字 | — |
 | `--success` | `#27C346` | success-6（深底上 level-6 即安全） | 6.71:1 on surface |
 | `--success-text` | `#50D266` | success-7 | 5.85:1 on success-bg |
-| `--success-bg` | `rgba(39,195,70,.18)` | — |
+| `--success-bg` | `#004D1C` | success-1 实色（P6，Arco Tag 公式） |
 | `--warning` | `#FF9626` | warning-6 | 7.21:1 on surface |
 | `--warning-text` | `#FFB357` | warning-7 | 6.29:1 on warning-bg |
-| `--warning-bg` | `rgba(255,150,38,.18)` | — |
+| `--warning-bg` | `#4D1B00` | warning-1 实色（P6） |
 | `--danger` | `#F76965` | danger-6 | 5.36:1 on surface |
 | `--danger-text` | `#F98D86` | danger-7 | 5.27:1 on danger-bg |
-| `--danger-bg` | `rgba(247,105,101,.18)` | — |
+| `--danger-bg` | `#4D000A` | danger-1 实色（P6） |
 | `--link` | `#689FFF` | primary-7 | 5.98:1 |
 | `--category-1` | `#3FD4CF` | dark cyan-6 | 9.82:1 on 页面底 |
 | `--meter-label` | `#FFFFFF` | 仪表条切片上的文字 | 4.95:1 on 未命中切片 |
 | `--switch-thumb` | `#FFFFFF` | 开关旋钮 | — |
+| `--fill-1..4` | `rgba(255,255,255,.04/.08/.12/.16)` | Arco fill 色阶（P6），半透明白；fill-1 行悬停、fill-2 输入/菜单/标签底、fill-3 悬停加深、fill-4 开关关闭轨 | — |
+| `--secondary-btn(-hover/-active)` | `rgba(223,223,223,.08) / rgba(197,197,197,.16) / rgba(171,171,172,.24)` | Arco `--color-secondary` 阶（gray-9/8/7 半透明） | — |
+| `--text-secondary` | `rgba(255,255,255,.7)` | text-2 | 8.36:1 on surface |
+| `--menu-item-text` | `rgba(255,255,255,.3)` | 菜单静止项 text-4（Arco 原值；选中/悬停即恢复高对比） | — |
+| `--menu-selected-text` | `rgba(255,255,255,.9)` | 菜单选中项（Arco `--color-white`） | 12.93:1 |
+| `--bg-popup` / `--bg-modal` | `#373739` / `#2A2A2B` | Arco bg-5（Message/下拉/提示浮层）/ bg-3（Modal，P6 拆分） | — |
+| `--mask` | `rgba(23,23,26,.6)` | `--color-mask-bg` | — |
 
 ### 4.4 状态色规则
 
@@ -267,14 +281,14 @@ Arco 的 tag / alert 规则是 **level-1 做底 + 高等级做字**，而不是�
 
 | 组件 | 现状 | 目标 | 阶段 |
 |---|---|---|---|
-| 按钮 | ✅ `padding 6px 16px` / 13px / 圆角 6px / 带辉光阴影 / 字重 600 / 填充按钮带彩色描边 → 高 **32px** / `padding 0 15px` / **14px** / 圆角 **2px** / 字重 **400** / 填充按钮描边 **transparent** / 无阴影 / `transition: all .1s cubic-bezier(0,0,1,1)` / `line-height 22px` | — | P1 / P5 已完成 |
+| 按钮 | ✅ 高 **32px** / `padding 0 15px` / **14px** / 圆角 **2px** / 字重 **400** / `line-height 22px`；**P6 起默认按钮 = Arco 次级按钮**：`--color-secondary` 填充 + 透明描边 + text-2 文字，悬停/按下走 secondary 阶（此前是页面底色 + 可见描边的"挖空"样式）；危险描边变体 = danger-light-1 填充 | `.arco-btn-secondary` | P1 / P5 / P6 已完成 |
 | 复选框 | ✅ 原生 `<input type=checkbox>`，各组件自带 `accent-color`，16px | **Arco Checkbox**：**14×14** / 2px fill-3 边框 / 圆角 **2px** / bg-2 底 / 悬停 fill-4 边框 / 勾选与半选 primary-6 实心 + 白勾 | P5 已完成 |
 | 开关 | ✅ 自绘轨道 34×18（绿）/ 28×16，旋钮带投影 | **Arco Switch**：轨道 **40×24** / 旋钮 **16px**、内缩 **4px**、行程 **16px** / 关 **fill-4** / 开 **primary-6** / 缓动 `cubic-bezier(.34,.69,.1,1)` / 旋钮无投影 | P5 已完成 |
 | 提示条 | ✅ 成功 / 失败各一套彩色底 + 彩色描边 | **Arco Message**：中性浮层底（bg-popup）+ neutral-3 描边 + 正文色文字，**仅图标带状态色** | P5 已完成 |
-| 输入框 | ✅ 尺寸 / 圆角 / 14px 已达标（`forms.css`、`tables.css`、选择器、日期与弹窗输入）；焦点环已覆盖输入类 | — | P1 / P2 已完成 |
-| 表格单元格 | ✅ `padding: 9px var(--space-cell)`（水平 16px） | — | P1 已完成 |
+| 输入框 | ✅ 尺寸 / 圆角 / 14px 已达标；**P6 起 Arco 填充式**：fill-2 底 + 透明描边，悬停 fill-3，聚焦 bg-2 + primary-6 描边（`forms.css`、`tables.css`、选择器、日期触发器、弹窗输入、Playground 输入） | `.arco-input` / `.arco-select-view` | P1 / P2 / P6 已完成 |
+| 表格单元格 | ✅ `padding: 9px var(--space-cell)`（水平 16px）；行悬停 **fill-1**（P6：浅 `#F7F8FA` / 深 `rgba(255,255,255,.04)`，此前误用 surface-hover） | `.arco-table-td` / `.arco-table-hover` | P1 / P6 已完成 |
 | 表头 | ✅ 14px / weight 500 / 不 uppercase / 文字 `text`（gray-10 全强度）/ 底 **neutral-2**（深 `#2E2E30` 比卡片亮、浅 `#F2F3F5`）（`.data-table th`，`.arco-table-th` 实测：此前误用页面底 bg-1，深色下表头呈"凹槽"） | — | P1 / P6 已完成 |
-| 状态标签 | ✅ 高 24px / `padding 0 8px` / 圆角 2px / 12px / weight 500（请求日志与 API 密钥两处状态徽章） | — | P1 已完成 |
+| 状态标签 | ✅ 高 24px / `padding 0 8px` / 圆角 2px / 12px / weight 500；**P6 起 Arco Tag 取色**：-1 实色底 + 透明描边（深色也用 -1 实色，不再是 color-mix）；请求日志徽章同步 | `.arco-tag` | P1 / P6 已完成 |
 | 卡片 | ✅ 圆角 **4px** / padding **16px**（`.card` 走 `--space-card`；供应商状态卡同步 16px） | — | P3 已完成 |
 | 弹窗 | ✅ 圆角 **4px**；宽 440px（登录）/ 760px（编辑器），Arco 默认 520px | — | P3 已完成（宽度保留应用自身取舍） |
 | 圆角阶 | ✅ 8 / 6 / 12 / 999 四套 → **控件 2px · 面板 4px · 胶囊 999px · 正圆 50%**（四个 token，见 §5.2） | — | P3 已完成 |
@@ -385,7 +399,7 @@ Arco 还定义了 `--border-radius-large: 8px`，但编译产物里**没有任�
 | 3 | 深色主按钮用深色字 `#17171A` | 白字在 `#3C7EFF` 上仅 3.74:1 |
 | 4 | 卡片圆角 4px（Arco Card 基础为 0） | 延续现有卡片形态，避免与 P1–P4 的控件改造混在一起 |
 | 5 | 图表保留暖棕数据色，不引入 `data-1..20` | 成本编码依赖"冷暖 + 深浅"，非色相体系 |
-| 6 | **输入框边框 1.59:1，未达 WCAG 1.4.11 的 3:1** | 与 Arco 官方 Input 一致；另有 label、聚焦环、填充差三重线索。**此偏差在守卫测试中显式豁免并记录**，若未来要消除，须改用 `#86909C`（白底 3.24:1）并接受边框变重 |
+| 6 | **输入框改为 Arco 填充式后，fill-2 底与卡片底的边界 < 3:1（浅色 1.07:1）** | P6 前的登记理由（"与 Arco 官方 Input 一致"）基于错误假设——Arco Input 从来是无描边灰底。现与 Arco 完全一致：填充差 + label + 聚焦时的 primary-6 描边共同构成识别线索；Arco 官网全线如此 |
 | 7 | **分类色取 cyan-9（浅）/ dark cyan-6（深），而非统一的 cyan-6** | cyan-6 `#14C9C9` 在白底仅 2.05:1，而 `--category-1` 要同时当工作流节点文字与 scope 色相用；深色主题的 cyan-6 是 `#3FD4CF`（9.82:1），两主题取各自的安全级 |
 | 8 | **深色主题的状态色停在 level-6，浅色主题升到 level-8** | level-6 在深底上够用（6.71 / 7.21 / 5.36:1），在浅底上不够（2.78 / 2.57 / 3.71:1）。与其按主题挑不同的"正确色阶"，不如让 token 本身在两个主题下都安全 |
 | 9 | **深色主题的 `--accent-strong` 取 primary-8 而非 primary-7** | `--accent` 已指向 primary-7；强调色必须真的"更强"，深色下"更强"= 更亮（8.26:1） |
@@ -572,7 +586,7 @@ P5 后复测：svelte-check 零错误，1053 项测试通过（含新增的 Arco
 
 ## 10. 验收清单
 
-- [x] `npm run check` 零错误，`npm test` 通过（1055 项）
+- [x] `npm run check` 零错误，`npm test` 通过（1062 项）
 - [x] 守卫测试能复现历史缺陷：把 `--text-muted` 改回 `#6B7785`、`--success-text` 改回 success-6、把 `--chart-day-marker` 改回 `var(--text)`，三者各自报错
 - [x] 深浅两主题的组件取色已实测（按钮 / 徽标 / 状态胶囊 / 告警 / 表格 / 仪表条 / 工作流节点 / 图表色板）
 - [x] 深浅两主题 × 6 个关键页（概览 / 模型 / 请求日志 / 用量 / 预算 / 设置）共 12 张截图 —— 真实网关实例（`go build` + 种子数据 + Playwright）截图存 `.playwright-mcp/verify/`，关键取色程序化实测：焦点环浅 `rgb(7,44,166)` / 深 `rgb(147,190,255)`、深色 toast 底为不透明 `color(srgb 0.16 0.27 0.19)`、移动端操作列 72px 恰容两颗 32px 按钮、uppercase 0 处、字族仅 2 token
@@ -588,6 +602,7 @@ P5 后复测：svelte-check 零错误，1053 项测试通过（含新增的 Arco
 - [x] 浏览器实测（Playwright，真实构建产物）：概览页 104 个不同样式的元素中越界间距为 0；`.card` 圆角 4px / padding 16px，`.nav-item` 圆角 2px，`.live-dot` 50%，`.chart-container` 圆角 4px / padding 24px；深浅两主题均正常
 - [x] P5：严格对齐 Arco 编译产物（@arco-design/web-react@2.66.0）——复选框 14×14 / fill-3 边框 / primary-6 勾选、开关 40×24 + 16px 旋钮 / fill-4 关闭轨 / primary-6 开启轨、按钮字重 400 + 填充按钮透明描边 + 22px 行高、`body` 14px / 1.5715、提示条改中性 Message 取色；两处状态色偏离与提示条的浮层圆角登记在 §7 #13–#16；新增 `tests/arcoConformance.test.js`（9 项）锁住这些度量，能复现回归（把复选框改成 16px 即报错）
 - [x] P6：表头底色对齐 `.arco-table-th` 实测（`background-color: var(--color-neutral-2)`、文字 `rgb(var(--gray-10))` 全强度）——此前误把页面底 bg-1 刷进表头，深色下比卡片**暗**一档、呈"凹槽"，Arco 的 neutral-2 比卡片**亮**一档；真实网关实测：深 `rgb(46,46,48)`（#2E2E30）/ 浅 `rgb(242,243,245)`（#F2F3F5），文字浅色 `rgb(29,33,41)` = gray-10 原值；守卫测试增至 11 项（表头 neutral-2 底 + 全强度文字）
+- [x] P6 全量色彩审计（用户复核后扩展）：逐 token / 逐组件对照编译产物——**输入框**改 Arco 填充式（fill-2 / 透明描边 / 悬停 fill-3 / 聚焦 bg-2 + primary-6，实测深 `rgba(255,255,255,.08)`、浅 `rgb(242,243,245)`）；**默认按钮**改次级按钮（`--color-secondary` 阶 + text-2 + 透明描边，实测深 `rgba(223,223,223,.08)` + `rgba(255,255,255,.7)`、浅 `#F2F3F5` + `#4E5969`）；**侧栏菜单**对齐 Arco Menu（选中 = fill-2 药丸 + 深色白 0.9 / 浅色 primary-6 文字，实测命中；废除实心主色药丸）；**行悬停** fill-1（浅 `rgb(247,248,250)`、深 `rgba(255,255,255,.04)`）；**浮层拆分**：`--bg-popup` = bg-5（深 #373739，Message/下拉/搜索面板）、`--bg-modal` = bg-3（深 #2A2A2B，Modal，实测 `rgb(42,42,43)`）；**遮罩** `--color-mask-bg`（深 `rgba(23,23,26,.6)` / 浅 `rgba(29,33,41,.6)`，实测命中）；**深色 `--border`** 修正为 border-2（neutral-3 #484849，#333335 系 Arco 无人消费的遗留 token）；**状态徽章**改 Arco Tag 公式（-1 实色 + 透明描边，深色实测 `rgb(77,0,10)` = danger-1 原值）；**告警**透明描边 + 正文色文字；**分段控件**对齐 radio-group（fill-2 轨道 + bg-5 选中片，实测浅选中 `rgb(255,255,255)` + `rgb(22,93,255)`）；图表浮层字面量同步；守卫测试 11 → 17 项，`npm test` 1062 项全过
 
 ---
 

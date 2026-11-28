@@ -8,7 +8,9 @@
 
 
 .alert-warning {
+  /* Arco Alert (warning): warning-1 fill, transparent border, TEXT-1
+     content — the tint alone carries the status. */
   background: var(--warning-bg);
-  border: 1px solid color-mix(in srgb, var(--warning) 30%, var(--border));
-  color: var(--warning-text);
+  border: 1px solid transparent;
+  color: var(--text);
 }

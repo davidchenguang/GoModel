@@ -54,8 +54,8 @@
   .theme-toggle {
     display: inline-flex;
     align-items: center;
-    background: var(--bg);
-    border: 1px solid var(--border);
+    background: var(--fill-2);
+    border: 1px solid transparent;
     border-radius: var(--radius-control);
     padding: 2px;
 
@@ -79,13 +79,14 @@
 
 
   .theme-btn:hover {
+    background: var(--bg-popup);
     color: var(--text);
   }
 
 
   .theme-btn.active {
-    background: var(--primary);
-    color: var(--on-fill);
+    background: var(--bg-popup);
+    color: var(--primary-text);
   }
 
 
@@ -103,11 +104,11 @@
     width: 36px;
     height: 36px;
 
-    background: var(--bg);
-    border: 1px solid var(--border);
+    background: var(--secondary-btn);
+    border: 1px solid transparent;
     border-radius: var(--radius-control);
 
-    color: var(--text-muted);
+    color: var(--text-secondary);
     cursor: pointer;
     transition: all 0.15s;
   }

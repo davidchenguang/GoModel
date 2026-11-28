@@ -30,11 +30,13 @@
 
 <style>
   /* Interval Picker */
+  /* Arco's radio button group: a fill-2 track with transparent segments;
+     the checked (and hovered) segment lifts to Arco's bg-5 chip. */
   .segmented-control {
     display: inline-flex;
     align-items: center;
-    background: var(--bg);
-    border: 1px solid var(--border);
+    background: var(--fill-2);
+    border: 1px solid transparent;
     border-radius: var(--radius-control);
 
     padding: 2px;
@@ -63,6 +65,7 @@
   }
 
   .segmented-btn:hover:not(:disabled) {
+    background: var(--bg-popup);
     color: var(--text);
   }
 
@@ -75,8 +78,9 @@
   }
 
   .segmented-btn.active {
-    background: var(--primary);
-    color: var(--on-fill);
+    background: var(--bg-popup);
+    color: var(--primary-text);
+    font-weight: 500;
   }
 
   @media (max-width: 768px) {

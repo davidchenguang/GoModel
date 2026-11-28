@@ -275,8 +275,8 @@
     font-size: 11px;
     font-weight: 600;
     text-align: center;
-    color: var(--text-muted);
-    background: var(--bg);
+    color: var(--text);
+    background: var(--fill-2);
 
     border-radius: var(--radius-pill);
   }

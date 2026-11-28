@@ -122,8 +122,8 @@
     width: 100%;
     height: 32px;
     padding: 0 12px 0 40px;
-    background: var(--bg);
-    border: 1px solid var(--border);
+    background: var(--fill-2);
+    border: 1px solid transparent;
 
     border-radius: var(--radius-control);
     color: var(--text);
@@ -134,6 +134,7 @@
 
 .auth-dialog-input:focus {
     border-color: var(--primary);
+    background: var(--bg-surface);
     outline: 2px solid var(--primary-ring);
     outline-offset: 0;
   }

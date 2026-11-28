@@ -76,14 +76,14 @@
   .auth-dialog-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.48);
+    background: var(--mask);
     z-index: 80;
   }
 
   .editor-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.48);
+    background: var(--mask);
     z-index: 80;
   }
 

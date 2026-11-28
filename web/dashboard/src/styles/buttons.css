@@ -32,10 +32,14 @@
 .btn {
   padding: 0 15px;
   height: 32px;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  /* Arco's secondary button (.arco-btn-secondary): --color-secondary fill,
+     transparent border, text-2 label; hover/active climb the secondary ramp.
+     The old page-color fill + visible border made default buttons read as
+     holes cut into the card. */
+  background: var(--secondary-btn);
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
-  color: var(--text);
+  color: var(--text-secondary);
   font-size: 14px;
   /* Arco's own line-height: 1.5715 → 22px on 14px text (the height comes
      from the explicit height above, so this only sets the text's leading). */
@@ -47,7 +51,11 @@
 }
 
 .btn:hover:not(:disabled) {
-  background: var(--bg-surface-hover);
+  background: var(--secondary-btn-hover);
+}
+
+.btn:active:not(:disabled) {
+  background: var(--secondary-btn-active);
 }
 
 /* Arco kills the transition while pressed so the state change is instant. */
@@ -85,15 +93,17 @@
 
 
 .btn-danger-outline {
+  /* Arco's secondary danger (.arco-btn-secondary.arco-btn-status-danger):
+     danger-light-1 fill, danger-6 text, transparent border. */
   color: var(--danger);
-  border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
-  background: transparent;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--danger) 20%, transparent);
 }
 
 
 .btn-danger-outline:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--danger) 10%, var(--bg));
-  border-color: color-mix(in srgb, var(--danger) 75%, var(--border));
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 35%, transparent);
 }
 
 .btn-danger {

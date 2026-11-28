@@ -1,7 +1,8 @@
 .auth-dialog {
   width: min(440px, 100%);
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
+  /* Arco Modal: bg-3 surface, no border, medium radius + shadow. */
+  background: var(--bg-modal);
+  border: 1px solid transparent;
   border-radius: var(--radius-panel);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
   padding: var(--space-block);
@@ -31,8 +32,8 @@
   min-width: 32px;
   height: 32px;
   padding: 0;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: var(--secondary-btn);
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
   color: var(--text-muted);
   cursor: pointer;
@@ -45,7 +46,7 @@
 
 .auth-dialog-close:hover {
   color: var(--text);
-  background: var(--bg-surface-hover);
+  background: var(--secondary-btn-hover);
 }
 
 
