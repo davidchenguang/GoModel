@@ -1,7 +1,7 @@
 <script>
   // Standard 32px dialog/drawer close button (.dialog-close-btn styles).
-  // `iconClass` defaults to the 14px table icon size used by the editors;
-  // the auth-style dialogs pass "" to keep their larger X.
+  // `iconClass` keeps the 14px control-icon ladder (DESIGN.md §5) as the
+  // default; callers no longer override it with "".
   import Icon from "./Icon.svelte";
   import { X } from "lucide";
 

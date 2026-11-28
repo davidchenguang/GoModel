@@ -27,7 +27,6 @@
         label={m.confirmation_close()}
         onclick={() => confirmDialog.close()}
         class="auth-dialog-close"
-        iconClass=""
       />
     </div>
     <form

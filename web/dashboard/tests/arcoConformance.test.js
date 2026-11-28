@@ -586,3 +586,118 @@ test("danger outline buttons use Arco's -1/-2 token pair", () => {
   assert.equal(values.length, 2, "both themes define the danger hover");
   assert.ok(values.every((v) => v === "var(--danger-2)"), values.join(" | "));
 });
+
+test("icon glyphs sit on Arco's context-sized ladder", () => {
+  // Ladder (DESIGN.md §5 图标行), every tier measured from the compiled
+  // output: controls 14 (.arco-menu/.arco-btn/.arco-input prefix svg = 1em),
+  // dense affordances 12 (.arco-input-clear-icon/.arco-cascader-arrow-icon),
+  // titled banners 18 (.arco-alert-with-title … svg), floating toasts 20
+  // (.arco-message-icon). Logos and node seats stay 28; illustrations,
+  // emoji glyphs and hit-target boxes are exempt.
+  const BUDGETS = cssOf(join(SRC, "styles/budgets.css"));
+  const pins = [
+    [TABLES, ".table-icon-svg", "14px"],
+    [PAGE_GLOBALS, ".nav-icon", "14px"],
+    [PAGE_GLOBALS, ".api-key-open-icon", "14px"],
+    [PAGE_GLOBALS, ".theme-icon", "14px"],
+    [PAGE_GLOBALS, ".auth-dialog-input-icon", "14px"],
+    [PAGE_GLOBALS, ".auth-dialog-submit-icon", "14px"],
+    [PAGE_GLOBALS, ".alias-create-icon", "14px"],
+    [BUDGETS, ".form-action-icon", "14px"],
+    [
+      cssOf(join(SRC, "pages/requests/RequestEntrySummary.svelte")),
+      ".request-log-conversation-trigger :global(.request-log-conversation-trigger-svg)",
+      "14px",
+    ],
+    [
+      cssOf(join(SRC, "pages/workflows/WorkflowChart.svelte")),
+      ".workflow-node-icon :global(svg)",
+      "14px",
+    ],
+    [BUDGETS, ".budget-scope-icon", "12px"],
+    [BUDGETS, ".budget-period-icon", "12px"],
+    [
+      cssOf(join(SRC, "pages/workflows/WorkflowChart.svelte")),
+      ".workflow-flow-ref-mutator :global(svg)",
+      "12px",
+    ],
+    [
+      cssOf(join(SRC, "lib/components/organisms/FlashMessages.svelte")),
+      ":global(.flash-toast-icon)",
+      "20px",
+    ],
+    [
+      cssOf(join(SRC, "lib/components/molecules/UpdateBanner.svelte")),
+      ".update-banner :global(.update-banner-icon)",
+      "18px",
+    ],
+    [
+      cssOf(join(SRC, "lib/components/molecules/DemoModeBanner.svelte")),
+      ".demo-mode-banner-icon",
+      "18px",
+    ],
+  ];
+  for (const [css, selector, size] of pins) {
+    const body = rule(css, selector);
+    assert.ok(body, `${selector} must be styled`);
+    assert.equal(decl(body, "width"), size, selector);
+    assert.equal(decl(body, "height"), size, selector);
+  }
+  // The deleted 16px button-icon override must not come back.
+  assert.equal(rule(BUTTONS, ".btn-with-icon .table-icon-svg"), null);
+});
+
+test("no icon rule carries an off-ladder glyph size", () => {
+  // Glyph rules — selectors naming an icon or sizing an svg — may only size
+  // at 12/14/18/20/28. Hit-target boxes are not glyph rules and are skipped
+  // by name (their selectors carry no icon/svg target); the two known
+  // icon-NAMED boxes are exempted explicitly. The CSS loading spinner (a
+  // border circle, not an SVG glyph) never matches an svg selector.
+  const LADDER = new Set(["12", "14", "18", "20", "28"]);
+  const EXEMPT_BOXES = [".table-icon-btn", ".model-kind-icon"];
+  for (const file of walk(SRC)) {
+    const css = stripComments(cssOf(file));
+    const blocks = /([^{}]*)\{([^{}]*)\}/g;
+    let m;
+    while ((m = blocks.exec(css))) {
+      const prelude = m[1];
+      const body = m[2];
+      if (!/(icon|svg)/i.test(prelude)) continue;
+      if (EXEMPT_BOXES.some((s) => prelude.includes(s))) continue;
+      for (const d of body.matchAll(
+        /(?:^|;)\s*(?:width|height|flex-basis)\s*:\s*(\d+(?:\.\d+)?)px/g,
+      )) {
+        assert.ok(
+          LADDER.has(d[1]),
+          `${relative(ROOT, file)}: "${prelude.trim()}" sizes a glyph at ${d[1]}px — the icon ladder is 12/14/18/20/28`,
+        );
+      }
+    }
+  }
+});
+
+test("dialog close buttons keep the 14px default glyph", () => {
+  // DialogCloseButton's iconClass used to default to 14px while three
+  // callers passed "" and rendered Lucide's raw 24px attribute. The prop
+  // default is the only size now; nothing passes an empty class.
+  const component = readFileSync(
+    join(SRC, "lib/components/atoms/DialogCloseButton.svelte"),
+    "utf8",
+  );
+  assert.match(component, /iconClass = "table-icon-svg"/);
+  for (const file of walk(SRC)) {
+    const text = readFileSync(file, "utf8");
+    assert.ok(
+      !text.includes('iconClass=""'),
+      `${relative(ROOT, file)} passes iconClass="" — the 24px close glyph is back`,
+    );
+  }
+  // The date-picker trigger glyph rides the 14px control tier; its chevron
+  // is a dense 12px affordance (attributes, not CSS).
+  const picker = readFileSync(
+    join(SRC, "lib/components/molecules/DatePicker.svelte"),
+    "utf8",
+  );
+  assert.match(picker, /<svg width="14" height="14" viewBox="0 0 16 16"/);
+  assert.match(picker, /<svg class="date-picker-chevron"[^>]*width="12" height="12"/);
+});

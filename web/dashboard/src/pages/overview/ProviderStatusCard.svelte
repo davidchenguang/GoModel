@@ -172,8 +172,8 @@
 
   .provider-status-card-toggle :global(.provider-status-card-toggle-icon) {
     display: block;
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
     transition: transform 0.28s ease;
   }
 

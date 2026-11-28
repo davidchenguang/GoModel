@@ -143,8 +143,9 @@
 
   :global(.flash-toast-icon) {
     flex-shrink: 0;
-    width: 18px;
-    height: 18px;
+    /* Arco's floating Message icon (.arco-message-icon): 20px. */
+    width: 20px;
+    height: 20px;
   }
 
 

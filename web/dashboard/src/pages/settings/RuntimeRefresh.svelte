@@ -94,9 +94,9 @@
 
 <style>
 .settings-refresh-icon {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 16px;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
   }
 
 .runtime-refresh-steps {

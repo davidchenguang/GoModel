@@ -372,8 +372,8 @@
      chevron rendered exactly like the previous hand-rolled SVG (butt caps,
      miter joins, 14px). */
   .request-log-conversation-trigger :global(.request-log-conversation-trigger-svg) {
-    width: 18px;
-    height: 18px;
+    width: 14px;
+    height: 14px;
     stroke-linecap: butt;
     stroke-linejoin: miter;
   }

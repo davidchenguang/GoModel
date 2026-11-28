@@ -138,11 +138,6 @@
   gap: 8px;
 }
 
-.btn-with-icon .table-icon-svg {
-  width: 16px;
-  height: 16px;
-}
-
 .btn:disabled {
   opacity: var(--disabled-opacity);
   color: var(--text-disabled);

@@ -212,11 +212,6 @@
       padding: 12px 8px;
     }
 
-    .provider-group-toggle :global(.provider-group-toggle-icon) {
-      width: 18px;
-      height: 18px;
-    }
-
   }
 
   /* The class rides on the Icon child's own <svg>, so it needs :global. */

@@ -209,8 +209,8 @@
     position: absolute;
     left: 12px;
     top: 50%;
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
     color: var(--text-muted);
     pointer-events: none;
     transform: translateY(-50%);
@@ -222,21 +222,21 @@
   }
 
 .auth-dialog-submit-icon {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 16px;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
   }
 
 .nav-icon {
-    width: 18px;
-    height: 18px;
-    flex: 0 0 18px;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
   }
 
 .api-key-open-icon {
-    width: 15px;
-    height: 15px;
-    flex: 0 0 15px;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
   }
 
 .theme-icon {
@@ -244,20 +244,6 @@
     height: 14px;
     flex: 0 0 14px;
   }
-
-.theme-toggle-mobile .theme-icon {
-    width: 16px;
-    height: 16px;
-    flex-basis: 16px;
-  }
-
-@media (max-width: 768px) {
-  .sidebar-footer .api-key-open-icon {
-          width: 16px;
-          height: 16px;
-          flex-basis: 16px;
-        }
-}
 
 
 /* Models loading pill: an out-of-flow overlay like the flash region —
@@ -306,9 +292,9 @@
 }
 
 .alias-create-icon {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 16px;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
   }
 
 .pricing-override-remove-row {

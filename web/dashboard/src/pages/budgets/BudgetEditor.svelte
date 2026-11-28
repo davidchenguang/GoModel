@@ -192,7 +192,6 @@
         label={m.budgets_override_close()}
         onclick={() => store.closeOverrideDialog()}
         class="auth-dialog-close"
-        iconClass=""
       />
     </div>
     <form

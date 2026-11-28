@@ -371,8 +371,8 @@
   }
 
   .workflow-node-icon :global(svg) {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
     stroke: currentcolor;
     fill: none;
     stroke-width: 2;
@@ -746,8 +746,8 @@
   }
 
   .workflow-flow-ref-mutator :global(svg) {
-    width: 11px;
-    height: 11px;
+    width: 12px;
+    height: 12px;
     flex-shrink: 0;
     stroke: currentcolor;
     fill: none;

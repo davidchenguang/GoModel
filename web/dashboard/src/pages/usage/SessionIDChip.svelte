@@ -83,7 +83,7 @@
     align-items: center;
     justify-content: center;
     /* Fixed-width icon slot: no horizontal padding — box-sizing leaves only
-       width − border for the 13px icon, so padding would clip it. */
+       width − border for the 12px icon, so padding would clip it. */
     width: 28px;
     padding: 0;
 
@@ -98,8 +98,11 @@
 
 
   .session-id-copy :global(svg) {
-    width: 13px;
-    height: 13px;
+    width: 12px;
+    height: 12px;
+    /* A squeezed chip shrinks this button's flex line; the glyph must not
+       fold — it already happened (8×12 in narrow table columns). */
+    flex-shrink: 0;
   }
 
   .session-id-chip.compact {

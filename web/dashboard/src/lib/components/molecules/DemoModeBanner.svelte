@@ -35,9 +35,10 @@
   }
 
   .demo-mode-banner-icon {
-    width: 20px;
-    height: 20px;
-    flex: 0 0 20px;
+    /* Arco's titled-alert icon (.arco-alert-with-title … svg): 18px. */
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
     color: var(--warning);
   }
 

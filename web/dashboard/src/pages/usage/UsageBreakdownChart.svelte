@@ -429,8 +429,8 @@ import { endpointListSummary, endpointsSelected } from "./usage-endpoints.js";
 
 
 .chart-view-btn :global(svg) {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   fill: none;
   stroke: currentcolor;
   stroke-width: 2;

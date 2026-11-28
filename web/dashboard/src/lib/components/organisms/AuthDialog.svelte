@@ -33,7 +33,6 @@
         label={m.auth_dialog_close()}
         onclick={() => auth.closeDialog()}
         class="auth-dialog-close"
-        iconClass=""
       />
     </div>
     <form
