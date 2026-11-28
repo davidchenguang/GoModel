@@ -53,23 +53,32 @@ export function resolveCssColor(expr) {
   return resolved || expr;
 }
 
-// Categorical palette for series and label chips.
-const PALETTE = [
-  "#c2845a",
-  "#7a9e7e",
-  "#d4a574",
-  "#b8a98e",
-  "#8b9e6b",
-  "#7d8a97",
-  "#c47a5a",
-  "#6b8e6b",
-  "#a09486",
-  "#9b7ea4",
-  "#c49a6c",
+// Categorical palette for series and label chips: the --data-1..8 tokens
+// from themes.css (Arco's data families at each theme's text-safe tier),
+// resolved through the computed style so charts and chips follow the theme.
+// Outside a browser (node tests) the computed style does not exist, so the
+// light-theme literals stand in — the values are only asserted for shape
+// and determinism there, never rendered.
+const DATA_FALLBACK = [
+  "#206ccf",
+  "#a64500",
+  "#006622",
+  "#551db0",
+  "#03616c",
+  "#a11069",
+  "#8a0993",
+  "#4e5969",
 ];
+const PALETTE = DATA_FALLBACK.map((_, i) => `--data-${i + 1}`);
+
+function dataPalette() {
+  if (typeof getComputedStyle !== "function") return [...DATA_FALLBACK];
+  const resolved = PALETTE.map((name) => cssVar(name));
+  return resolved.every(Boolean) ? resolved : [...DATA_FALLBACK];
+}
 
 export function barColors() {
-  return [...PALETTE];
+  return dataPalette();
 }
 
 // Deterministic label -> palette color (djb2), so a label keeps one color
@@ -80,7 +89,7 @@ export function labelColor(label) {
   for (let i = 0; i < text.length; i++) {
     hash = ((hash << 5) + hash + text.charCodeAt(i)) | 0;
   }
-  return PALETTE[Math.abs(hash) % PALETTE.length];
+  return dataPalette()[Math.abs(hash) % PALETTE.length];
 }
 
 // Inline style string for a usage-label chip (drives --label-color).

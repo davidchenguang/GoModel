@@ -209,14 +209,28 @@
      The token-throughput series encode cost by warm/cool and by lightness. */
   --chart-prompt: var(--primary-7);
   --chart-local: color-mix(in srgb, var(--chart-prompt) 20%, transparent);
-  --token-input: #d18f52;
-  --token-output: #e8bd8b;
+  /* Chart data colors (P7, Arco orange ramp): paid token series are
+     warm-orange,, cache series translucent arcoblue — the warm/cool
+     split keeps encoding cost while the hues now come from Arco's own
+     ramps (its data palette paints orange as data-5). */
+  --token-input: #ff8d1f;
+  --token-output: #ffb357;
   --token-prompt: color-mix(in srgb, var(--chart-prompt) 60%, transparent);
   --token-local: color-mix(in srgb, var(--chart-prompt) 20%, transparent);
-  /* The meter is a filled bar carrying a white label, so its uncached slice
-     is a deeper brown than the chart line: #d18f52 would put white text at
-     2.7:1. */
-  --cache-meter-uncached: #96662f;
+  /* The meter is a filled bar carrying a white label, so its uncached
+     slice takes the deep end of the ramp: orange-3 in dark. */
+  --cache-meter-uncached: #a64b0a;
+  /* Categorical chart/label palette (P7): Arco's data families at the
+     text-safe tier of the dark ramps — label chips paint their text in
+     these, so every step clears AA on the card. */
+  --data-1: #469afa;
+  --data-2: #ff9626;
+  --data-3: #1db440;
+  --data-4: #a974e3;
+  --data-5: #3fd4cf;
+  --data-6: #f545a6;
+  --data-7: #e866df;
+  --data-8: #929293;
   --cache-meter-local: var(--token-local);
   --cache-meter-prompt: var(--token-prompt);
   --prompt-cache-color: color-mix(in srgb, var(--chart-prompt) 72%, #ffffff);
@@ -409,11 +423,22 @@
   --meter-label: #17171a;
   --chart-prompt: var(--primary-5);
   --chart-local: color-mix(in srgb, var(--chart-prompt) 20%, transparent);
-  --token-input: #c0824a;
-  --token-output: #ddb27a;
+  /* Same orange ramp as dark, at the light theme's text-safe levels. */
+  --token-input: #d25f00;
+  --token-output: #ff7d00;
   --token-prompt: color-mix(in srgb, var(--chart-prompt) 60%, transparent);
   --token-local: color-mix(in srgb, var(--chart-prompt) 20%, transparent);
-  --cache-meter-uncached: #c0824a;
+  /* Light slices carry the dark --meter-label, so this one stays light. */
+  --cache-meter-uncached: #ff7d00;
+  /* Categorical palette, light tiers (see the dark block's note). */
+  --data-1: #206ccf;
+  --data-2: #a64500;
+  --data-3: #006622;
+  --data-4: #551db0;
+  --data-5: #03616c;
+  --data-6: #a11069;
+  --data-7: #8a0993;
+  --data-8: #4e5969;
   --cache-meter-local: var(--token-local);
   --cache-meter-prompt: var(--token-prompt);
   --prompt-cache-color: color-mix(in srgb, var(--chart-prompt) 84%, #0f172a);

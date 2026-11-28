@@ -375,6 +375,43 @@ test("popup and modal surfaces split like Arco's bg tokens", () => {
   assert.match(light, /--mask:\s*rgba\(29, 33, 41, 0\.6\)/);
 });
 
+test("chart data colors come from Arco ramps, not the old earth palette", () => {
+  // Paid token series and the cache meter take Arco's orange ramp (its
+  // data palette paints orange as data-5); the categorical palette is the
+  // --data-1..8 tokens, theme-split at each theme's text-safe tier.
+  const dark = THEMES.slice(0, THEMES.indexOf('[data-theme="light"]'));
+  const light = THEMES.slice(THEMES.indexOf('[data-theme="light"]'));
+  for (const [block, input, output, meter] of [
+    [dark, "#ff8d1f", "#ffb357", "#a64b0a"],
+    [light, "#d25f00", "#ff7d00", "#ff7d00"],
+  ]) {
+    assert.ok(block.includes(`--token-input: ${input}`));
+    assert.ok(block.includes(`--token-output: ${output}`));
+    assert.ok(block.includes(`--cache-meter-uncached: ${meter}`));
+  }
+  // Both themes define the full categorical palette.
+  for (const block of [dark, light]) {
+    const count = [...block.matchAll(/--data-\d+:/g)].length;
+    assert.equal(count, 8);
+  }
+  // The retired earth palette must not come back anywhere in src.
+  const browns = [
+    "#d18f52", "#e8bd8b", "#c0824a", "#ddb27a", "#96662f",
+    "#30302c", "#68765c", "#b5652d", "#a75a26", "#783f22",
+    "#bfa584", "#8b6f4f", "#c2845a", "#7a9e7e", "#d4a574",
+    "#b8a98e", "#8b9e6b", "#7d8a97", "#c47a5a", "#6b8e6b",
+    "#a09486", "#9b7ea4", "#c49a6c",
+  ];
+  const offenders = [];
+  for (const file of walk(SRC)) {
+    const text = readFileSync(file, "utf8").toLowerCase();
+    for (const brown of browns) {
+      if (text.includes(brown)) offenders.push(`${file}: ${brown}`);
+    }
+  }
+  assert.deepEqual(offenders, [], "the earth palette is retired");
+});
+
 test("status chips are Arco's Tags: -1 solid fill, transparent border", () => {
   for (const kind of ["active", "inactive"]) {
     const body = rule(PAGE_GLOBALS, `.auth-key-status-${kind}`);

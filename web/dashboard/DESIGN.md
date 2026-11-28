@@ -133,7 +133,7 @@
 | 跨语义硬编码 | 1 处 | `buttons.css` —— 棕色主按钮上的蓝色辉光（缺陷 #9），P0 直接删除 |
 | **`#fff` 作前景色** | **14 处** | **P0 改为 `--on-fill`**（浅 `#FFFFFF` / 深 `#17171A`）：`base.css`、`buttons.css` ×2、`SegmentedControl.svelte`、`DatePicker.svelte`、`DatePickerCalendar.svelte` ×2、`Sidebar.svelte` ×2、`ThemeToggle.svelte`、`ModelsPage.svelte`、`CacheMeter.svelte`（→ `--meter-label`）、`UsageBreakdownChart.svelte`、`BudgetList.svelte` |
 | `#fff` 作**底色**（开关旋钮） | 3 处 | P0 改为 `--switch-thumb`（`forms.css`、`ProviderStatusSection.svelte`、`ConversationDrawer.svelte`） |
-| 分类色板（图表 / 周期） | 41 处 | **保留**：预算周期色板（`budgets.css` 30 处）、图表分类色板（`chartTheme.js` 11 色）、scope 色（`RateLimitsPage.svelte` 的 `#68765c`）。周期色板与 scope 色是两套不同语义碰巧同色，不是重复定义 |
+| 分类色板（图表 / 周期） | 41 处 | ~~保留~~ **P7 已全部换成 Arco 色阶**：预算周期五色（purple/cyan/orange/magenta/neutral）、分类色板 `--data-1..8`（主题化，`chartTheme.js` 从 CSS 变量解析）、scope 色（model = purple-7） |
 | 纯黑阴影 / 中性灰 fallback | 约 29 处 | 与主题无关，保持 |
 
 ---
@@ -252,14 +252,14 @@ Arco 的 tag / alert 规则是 **level-1 做底 + 高等级做字**，而不是�
 
 **`--success` / `--warning` / `--danger` 三个 token 在浅色主题下直接取文字安全级**（D22）。全站有 60+ 处把它们当文字色用，如果 token 停留在 level-6，那 60 多处都得改消费者；让 token 本身安全，改动面小一个数量级。
 
-### 4.5 图表数据色（与主题色解耦）
+### 4.5 图表数据色（P7 起全部取自 Arco 色阶）
 
-图表用色**不是**主题色。现有 token 吞吐系列以"冷暖 + 深浅"编码成本高低：
+图表用色**不是**主题色，但色相全部来自 Arco 的色阶。token 吞吐系列保持"冷暖 + 深浅"编码成本：**付费 = Arco orange 阶**（Arco data palette 的 data-5 即 orange-6），**缓存 = arcoblue 半透明**：
 
 | Token | 浅色 | 深色 | 语义 |
 |---|---|---|---|
-| `--token-input` | `#C0824A` | `#D18F52` | 输入 token（付费，深暖） |
-| `--token-output` | `#DDB27A` | `#E8BD8B` | 输出 token（付费，浅暖） |
+| `--token-input` | `#D25F00`（orange-7） | `#FF8D1F`（orange-5） | 输入 token（付费，深步） |
+| `--token-output` | `#FF7D00`（orange-6） | `#FFB357`（orange-7） | 输出 token（付费，浅步） |
 | `--chart-prompt` | `#4080FF` | `#689FFF` | prompt 缓存命中（独立数据蓝） |
 | `--chart-local` | primary-5 的 20% | primary-7 的 20% | 本地缓存命中（无 provider 成本） |
 | `--token-prompt` / `--token-local` | 由 `--chart-prompt` 派生 | 同左 | 与上表对应 |
@@ -269,9 +269,11 @@ Arco 的 tag / alert 规则是 **level-1 做底 + 高等级做字**，而不是�
 | Token | 浅色 | 深色 | 说明 |
 |---|---|---|---|
 | `--meter-label` | `#17171A` | `#FFFFFF` | 切片上的百分比文字 |
-| `--cache-meter-uncached` | `#C0824A` | `#96662F` | 深色取更深一档，才能压住白字（4.95:1） |
+| `--cache-meter-uncached` | `#FF7D00`（orange-6） | `#A64B0A`（orange-3） | 浅色配深字、深色配白字，各自 ≥4.5:1 |
 
-图表线需要 ≥3:1 于深色画布（要亮），仪表条要能压住白字（要暗），两者无法同值，所以仪表条的"未命中"色与 `--token-input` 解耦。
+**分类色板 `--data-1..8`**（P7）：用量分组 / 标签芯片的 8 个类别色，来自 Arco data family（blue / orange / green / purple / cyan / magenta / pinkpurple / neutral），按"文字安全级"分主题取值（浅色取 level-7~9、深色取亮端，同 §7 #2 的模式）——芯片直接用该色画文字，`themeTokens.test.js` 对 8 色逐对比对 AA。旧 11 色土色系（`chartTheme.js` 的 `#c2845a…`）已退役，守卫测试锁定不得回归。
+
+**预算周期色板**（`budgets.css`，主题常量、白字条 ≥6:1）：月 `#722ED1`（purple-6）/ 周 `#03616C`（cyan-9）/ 日 `#A64500`（orange-8）/ 时 `#A11069`（magenta-8）/ 自定义 `#4E5969`（neutral-8，虚线）。限流页 model-scope 色同步为 `#551DB0`（purple-7），provider-scope 仍为 `--category-1`（cyan）。
 
 ---
 
@@ -398,7 +400,7 @@ Arco 还定义了 `--border-radius-large: 8px`，但编译产物里**没有任�
 | 2 | 浅色状态文字取 level-8 / level-7 而非 Arco 的 level-6 | Arco 的 green-6 `#00B42A` 在白底仅 2.78:1 |
 | 3 | 深色主按钮用深色字 `#17171A` | 白字在 `#3C7EFF` 上仅 3.74:1 |
 | 4 | 卡片圆角 4px（Arco Card 基础为 0） | 延续现有卡片形态，避免与 P1–P4 的控件改造混在一起 |
-| 5 | 图表保留暖棕数据色，不引入 `data-1..20` | 成本编码依赖"冷暖 + 深浅"，非色相体系 |
+| 5 | **图表数据色取 Arco 色阶的文字安全级，不逐字照抄 `data-1..20` 的 level-5/3** | Arco 的 data 色板为图表填充设计（level-3 步做浅填充），本项目同一颜色还要当芯片**文字**用（白底 / 深卡上 ≥4.5:1），因此按既有 #2/#8 模式分主题取安全级；色相家族与语义（orange=付费、arcoblue=缓存）均与 Arco data palette 对齐。P7 前的暖棕系已整体退役 |
 | 6 | **输入框改为 Arco 填充式后，fill-2 底与卡片底的边界 < 3:1（浅色 1.07:1）** | P6 前的登记理由（"与 Arco 官方 Input 一致"）基于错误假设——Arco Input 从来是无描边灰底。现与 Arco 完全一致：填充差 + label + 聚焦时的 primary-6 描边共同构成识别线索；Arco 官网全线如此 |
 | 7 | **分类色取 cyan-9（浅）/ dark cyan-6（深），而非统一的 cyan-6** | cyan-6 `#14C9C9` 在白底仅 2.05:1，而 `--category-1` 要同时当工作流节点文字与 scope 色相用；深色主题的 cyan-6 是 `#3FD4CF`（9.82:1），两主题取各自的安全级 |
 | 8 | **深色主题的状态色停在 level-6，浅色主题升到 level-8** | level-6 在深底上够用（6.71 / 7.21 / 5.36:1），在浅底上不够（2.78 / 2.57 / 3.71:1）。与其按主题挑不同的"正确色阶"，不如让 token 本身在两个主题下都安全 |
@@ -586,7 +588,7 @@ P5 后复测：svelte-check 零错误，1053 项测试通过（含新增的 Arco
 
 ## 10. 验收清单
 
-- [x] `npm run check` 零错误，`npm test` 通过（1062 项）
+- [x] `npm run check` 零错误，`npm test` 通过（1063 项）
 - [x] 守卫测试能复现历史缺陷：把 `--text-muted` 改回 `#6B7785`、`--success-text` 改回 success-6、把 `--chart-day-marker` 改回 `var(--text)`，三者各自报错
 - [x] 深浅两主题的组件取色已实测（按钮 / 徽标 / 状态胶囊 / 告警 / 表格 / 仪表条 / 工作流节点 / 图表色板）
 - [x] 深浅两主题 × 6 个关键页（概览 / 模型 / 请求日志 / 用量 / 预算 / 设置）共 12 张截图 —— 真实网关实例（`go build` + 种子数据 + Playwright）截图存 `.playwright-mcp/verify/`，关键取色程序化实测：焦点环浅 `rgb(7,44,166)` / 深 `rgb(147,190,255)`、深色 toast 底为不透明 `color(srgb 0.16 0.27 0.19)`、移动端操作列 72px 恰容两颗 32px 按钮、uppercase 0 处、字族仅 2 token
@@ -603,6 +605,7 @@ P5 后复测：svelte-check 零错误，1053 项测试通过（含新增的 Arco
 - [x] P5：严格对齐 Arco 编译产物（@arco-design/web-react@2.66.0）——复选框 14×14 / fill-3 边框 / primary-6 勾选、开关 40×24 + 16px 旋钮 / fill-4 关闭轨 / primary-6 开启轨、按钮字重 400 + 填充按钮透明描边 + 22px 行高、`body` 14px / 1.5715、提示条改中性 Message 取色；两处状态色偏离与提示条的浮层圆角登记在 §7 #13–#16；新增 `tests/arcoConformance.test.js`（9 项）锁住这些度量，能复现回归（把复选框改成 16px 即报错）
 - [x] P6：表头底色对齐 `.arco-table-th` 实测（`background-color: var(--color-neutral-2)`、文字 `rgb(var(--gray-10))` 全强度）——此前误把页面底 bg-1 刷进表头，深色下比卡片**暗**一档、呈"凹槽"，Arco 的 neutral-2 比卡片**亮**一档；真实网关实测：深 `rgb(46,46,48)`（#2E2E30）/ 浅 `rgb(242,243,245)`（#F2F3F5），文字浅色 `rgb(29,33,41)` = gray-10 原值；守卫测试增至 11 项（表头 neutral-2 底 + 全强度文字）
 - [x] P6 全量色彩审计（用户复核后扩展）：逐 token / 逐组件对照编译产物——**输入框**改 Arco 填充式（fill-2 / 透明描边 / 悬停 fill-3 / 聚焦 bg-2 + primary-6，实测深 `rgba(255,255,255,.08)`、浅 `rgb(242,243,245)`）；**默认按钮**改次级按钮（`--color-secondary` 阶 + text-2 + 透明描边，实测深 `rgba(223,223,223,.08)` + `rgba(255,255,255,.7)`、浅 `#F2F3F5` + `#4E5969`）；**侧栏菜单**对齐 Arco Menu（选中 = fill-2 药丸 + 深色白 0.9 / 浅色 primary-6 文字，实测命中；废除实心主色药丸）；**行悬停** fill-1（浅 `rgb(247,248,250)`、深 `rgba(255,255,255,.04)`）；**浮层拆分**：`--bg-popup` = bg-5（深 #373739，Message/下拉/搜索面板）、`--bg-modal` = bg-3（深 #2A2A2B，Modal，实测 `rgb(42,42,43)`）；**遮罩** `--color-mask-bg`（深 `rgba(23,23,26,.6)` / 浅 `rgba(29,33,41,.6)`，实测命中）；**深色 `--border`** 修正为 border-2（neutral-3 #484849，#333335 系 Arco 无人消费的遗留 token）；**状态徽章**改 Arco Tag 公式（-1 实色 + 透明描边，深色实测 `rgb(77,0,10)` = danger-1 原值）；**告警**透明描边 + 正文色文字；**分段控件**对齐 radio-group（fill-2 轨道 + bg-5 选中片，实测浅选中 `rgb(255,255,255)` + `rgb(22,93,255)`）；图表浮层字面量同步；守卫测试 11 → 17 项，`npm test` 1062 项全过
+- [x] P7 图表数据色全面换源 Arco（用户复核后扩展）：token 系列棕 → **orange 阶**（浅 `#D25F00`/`#FF7D00`，深 `#FF8D1F`/`#FFB357`，缓存蓝不变——冷暖成本编码保留）；缓存仪表条未命中切片 → orange-6/orange-3（浅深各自压住标签 ≥4.5:1，`themeTokens` 实测）；**新增主题化分类色板 `--data-1..8`**（blue/orange/green/purple/cyan/magenta/pinkpurple/neutral 八族 × 文字安全级，`chartTheme.js` 经 getComputedStyle 解析、node 环境回退浅色字面量；芯片文字直接用色值，16 组对比对全部 AA）；预算周期五色 → purple-6/cyan-9/orange-8/magenta-8/neutral-8（主题常量、白字 ≥6:1，`#a75a26` 特例不再需要）；限流 model-scope → purple-7；守卫测试锁定 23 个旧土色字面量不得回归（17 → 19 项）
 
 ---
 

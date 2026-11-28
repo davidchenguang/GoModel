@@ -11,7 +11,7 @@ import * as m from "../../lib/paraglide/messages.js";
 // prompt-cached reads) grow left from zero and the output-side series
 // (output, locally-cached tokens) grow right; in the stacked view everything
 // piles rightward from zero as segments of one bar. Series reuse the overview
-// chart's token palette (paid browns, translucent cache blues) so they read
+// chart's token palette (paid oranges, translucent cache blues) so they read
 // consistently across the dashboard; the legend (and, when diverging, the
 // left/right split) carries identity, not color alone. Cache series appear
 // only when they have data.

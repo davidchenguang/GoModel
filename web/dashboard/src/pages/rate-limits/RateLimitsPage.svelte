@@ -242,7 +242,7 @@
   }
 
   .rate-limit-tab.scope-model {
-    --scope-hue: #68765c;
+    --scope-hue: #551db0;
   }
 
   .rate-limit-tab:hover {
@@ -334,7 +334,7 @@
   }
 
   .rate-limit-group.scope-model {
-    --scope-hue: #68765c;
+    --scope-hue: #551db0;
   }
 
   .rate-limit-group-header {

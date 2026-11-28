@@ -191,6 +191,16 @@ const LIGHT_PAIRS = [
   ["--on-fill", "--danger"],
   ["--meter-label", "--cache-meter-uncached"],
   ["--category-1", "--bg"],
+  // Categorical chart/label palette: chips paint their label text in the
+  // raw --data-N color, so every step must clear AA on the card by itself.
+  ["--data-1", "--bg-surface"],
+  ["--data-2", "--bg-surface"],
+  ["--data-3", "--bg-surface"],
+  ["--data-4", "--bg-surface"],
+  ["--data-5", "--bg-surface"],
+  ["--data-6", "--bg-surface"],
+  ["--data-7", "--bg-surface"],
+  ["--data-8", "--bg-surface"],
 ];
 
 const DARK_PAIRS = [
@@ -211,6 +221,16 @@ const DARK_PAIRS = [
   ["--on-fill", "--danger"],
   ["--meter-label", "--cache-meter-uncached"],
   ["--category-1", "--bg"],
+  // Categorical chart/label palette: chips paint their label text in the
+  // raw --data-N color, so every step must clear AA on the card by itself.
+  ["--data-1", "--bg-surface"],
+  ["--data-2", "--bg-surface"],
+  ["--data-3", "--bg-surface"],
+  ["--data-4", "--bg-surface"],
+  ["--data-5", "--bg-surface"],
+  ["--data-6", "--bg-surface"],
+  ["--data-7", "--bg-surface"],
+  ["--data-8", "--bg-surface"],
 ];
 
 function checkPairs(theme, pairs) {
