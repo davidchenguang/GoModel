@@ -53,6 +53,12 @@
   border-radius: var(--radius-control);
   font-size: 12px;
   font-weight: 500;
+  /* The 24px-high pill must never fold its label: in the wide auth-keys
+     table the auto layout drops each column to its min-content width once
+     the table overflows its wrapper, and CJK text may break between any
+     two characters — without nowrap the cell's min-content is one glyph,
+     and the wrapped label spills ~30px below the fixed-height box. */
+  white-space: nowrap;
 }
 
 

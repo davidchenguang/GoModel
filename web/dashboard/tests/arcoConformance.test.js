@@ -34,6 +34,7 @@ const FLASH = readFileSync(
   join(SRC, "lib/components/organisms/FlashMessages.svelte"),
   "utf8",
 );
+const PAGE_GLOBALS = readFileSync(join(SRC, "styles/page-globals.css"), "utf8");
 const PROVIDER_STATUS = readFileSync(
   join(SRC, "pages/overview/ProviderStatusSection.svelte"),
   "utf8",
@@ -259,4 +260,18 @@ test("the toast is Arco's Message: neutral surface, coloured icon", () => {
     // The status hue belongs to the icon, not the surface.
     assert.doesNotMatch(decl(body, "background") || "", /success|danger/);
   }
+});
+
+test("status badges never wrap their label", () => {
+  // The badge is a 24px-high pill. In the wide auth-keys table the auto
+  // layout drops every column to its min-content width once the table
+  // overflows its wrapper, and CJK text may break between ANY two
+  // characters — so without nowrap the min-content of the badge cell is a
+  // single character, the label folds into a 3-line column and ~30px of it
+  // spills out below the fixed-height box. The same class also renders
+  // the provider-credential and MCP-server status cells.
+  const body = rule(PAGE_GLOBALS, ".auth-key-status-badge");
+  assert.ok(body, "page-globals.css must define .auth-key-status-badge");
+  assert.equal(decl(body, "white-space"), "nowrap");
+  assert.equal(decl(body, "height"), "24px");
 });
