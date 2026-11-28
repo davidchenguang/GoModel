@@ -513,7 +513,36 @@ test("budget bars follow Arco's Progress anatomy", () => {
   const track = rule(budgets, ".budget-bar-track");
   assert.equal(decl(track, "background"), "var(--fill-3)");
   const fill = rule(budgets, ".budget-bar-fill-usage");
-  assert.equal(decl(fill, "background"), "var(--success)");
+  assert.equal(decl(fill, "background"), "var(--success-6)");
+
+  // P9: captions sit below the bar (Arco Progress keeps text off the fill),
+  // so the period fills take the level-6 tier per theme — the dark
+  // text-safe tiers (level-8/9) that read as brown on light cards are gone.
+  const list = readFileSync(
+    join(SRC, "pages/budgets/BudgetList.svelte"),
+    "utf8",
+  );
+  assert.ok(
+    !list.includes("budget-bar-text-row"),
+    "budget captions ride the meta row, not the fill",
+  );
+  assert.ok(list.includes("budget-bar-meta"), "the caption row must exist");
+  for (const [selector, light, dark] of [
+    [".budget-bar-fill-period-monthly", "#722ed1", "#8e51da"],
+    [".budget-bar-fill-period-weekly", "#14c9c9", "#3fd4cf"],
+    [".budget-bar-fill-period-daily", "#ff7d00", "#ff9626"],
+    [".budget-bar-fill-period-hourly", "#f5319d", "#f756a9"],
+    [".budget-bar-fill-period-custom", "#86909c", "#929293"],
+  ]) {
+    assert.ok(
+      budgets.includes(`${selector} {\n  background: ${light};`),
+      `${selector} light fill`,
+    );
+    assert.ok(
+      budgets.includes(`[data-theme="dark"] ${selector} {\n  background: ${dark};`),
+      `${selector} dark fill`,
+    );
+  }
 });
 
 test("page-local segmented controls follow Arco's checked radio", () => {

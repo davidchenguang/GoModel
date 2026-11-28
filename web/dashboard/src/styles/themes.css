@@ -155,9 +155,6 @@
      is only 3.74:1. */
   --on-fill: #17171a;
   --primary-contrast: var(--on-fill);
-  /* Text on a dark solid fill (the budget period palette) — light in both
-     themes, because those fills are dark in both themes. */
-  --on-dark-fill: #ffffff;
   /* Back-compat alias: 200+ call sites use --accent, and it is overwhelmingly
      a text/icon color, so it points at the text-safe tier, not --primary. */
   --accent: var(--primary-text);
@@ -391,7 +388,6 @@
   --primary-text: var(--primary-6);
   --on-fill: #ffffff;
   --primary-contrast: var(--on-fill);
-  --on-dark-fill: #ffffff;
   --accent: var(--primary-text);
   --accent-strong: var(--primary-7);
   /* Same single ring token as the dark theme (see there): primary-8 is

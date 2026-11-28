@@ -176,7 +176,6 @@
 | `--accent` | → `--primary-text` | 兼容别名 | 5.19:1 on surface |
 | `--accent-strong` | `#0E42D2` | primary-7 | 7.70:1 on surface |
 | `--on-fill` | `#FFFFFF` | 饱和底上的文字 | 5.19:1 on primary |
-| `--on-dark-fill` | `#FFFFFF` | 深色实底上的文字（预算周期色板） | — |
 | `--success` | `#008026` | success-8（文字安全级，见 D22） | 4.84:1 on success-1 |
 | `--success-text` | `#008026` | success-8 | 4.84:1 on success-1 |
 | `--success-bg` | `#E8FFEA` | success-1 | — |
@@ -217,7 +216,6 @@
 | `--accent` | → `--primary-text` | 兼容别名 | 5.98:1 on surface |
 | `--accent-strong` | `#93BEFF` | primary-8 | 8.26:1 on surface |
 | `--on-fill` | `#17171A` | 饱和底上的文字 | 4.79:1 on primary |
-| `--on-dark-fill` | `#FFFFFF` | 深色实底上的文字 | — |
 | `--success` | `#27C346` | success-6（深底上 level-6 即安全） | 6.71:1 on surface |
 | `--success-text` | `#50D266` | success-7 | 5.85:1 on success-bg |
 | `--success-bg` | `#004D1C` | success-1 实色（P6，Arco Tag 公式） |
@@ -295,7 +293,7 @@ Arco 的 tag / alert 规则是 **level-1 做底 + 高等级做字**，而不是�
 | 状态标签 | ✅ 高 24px / `padding 0 8px` / 圆角 2px / 12px / weight 500；**P6 起 Arco Tag 取色**：-1 实色底 + 透明描边（深色也用 -1 实色，不再是 color-mix）；请求日志徽章同步 | `.arco-tag` | P1 / P6 已完成 |
 | 嵌套表面 | ✅ **P8 起"凹槽"清零**：卡片/弹窗内的次级面板（披露区、代码块、消息泡、明细带、工具条药丸）一律走 fill 层（fill-2），请求日志面板与激活页签保持透明融入条目带——任何背景都不再以页面底色 `--bg` 合成（深色下那会画出比卡片更暗的"凹槽"） | — | P8 已完成 |
 | 页内分段控件 | ✅ **P8 起选中态 = radio-group**（bg-5 面 + primary-6 文字，Models 分类页签与用量图视图切换；P6 分段控件规格补齐到页内散件）；计数药丸 = fill-3 | `.arco-radio-button-checked` | P8 已完成 |
-| 进度条 | ✅ **P8 起预算条 = Progress 解剖**：fill-3 轨道（周期条另加 22% 主题色淡染、基于 bg-surface 不再混页面底）、用量填充 = 纯 success-6 | `.arco-progress-line-outer` | P8 已完成 |
+| 进度条 | ✅ **P8/P9 预算条 = Progress 解剖**：fill-3 轨道（周期条另加 22% 同色淡染）；**P9 起文字出条**（金额/日期移到条下方的 `.budget-bar-meta` 说明行，条上不再压字，白字机/on-fill 双层文字删除），周期/用量填充按主题取 **level-6**（Progress/图表填充档：紫 #722ED1/#8E51DA、青 #14C9C9/#3FD4CF、橙 #FF7D00/#FF9626、品红 #F5319D/#F756A9、custom 灰 #86909C/#929293、success-6 #00B42A/#27C346）——浅色不再出现 level-8/9 深档的"棕"条；周期徽章文字仍留文字安全级（11px 需 AA） | `.arco-progress-line-inner` | P8 / P9 已完成 |
 | 卡片 | ✅ 圆角 **4px** / padding **16px**（`.card` 走 `--space-card`；供应商状态卡同步 16px） | — | P3 已完成 |
 | 弹窗 | ✅ 圆角 **4px**；宽 440px（登录）/ 760px（编辑器），Arco 默认 520px | — | P3 已完成（宽度保留应用自身取舍） |
 | 圆角阶 | ✅ 8 / 6 / 12 / 999 四套 → **控件 2px · 面板 4px · 胶囊 999px · 正圆 50%**（四个 token，见 §5.2） | — | P3 已完成 |
@@ -612,6 +610,7 @@ P5 后复测：svelte-check 零错误，1053 项测试通过（含新增的 Arco
 - [x] P6 全量色彩审计（用户复核后扩展）：逐 token / 逐组件对照编译产物——**输入框**改 Arco 填充式（fill-2 / 透明描边 / 悬停 fill-3 / 聚焦 bg-2 + primary-6，实测深 `rgba(255,255,255,.08)`、浅 `rgb(242,243,245)`）；**默认按钮**改次级按钮（`--color-secondary` 阶 + text-2 + 透明描边，实测深 `rgba(223,223,223,.08)` + `rgba(255,255,255,.7)`、浅 `#F2F3F5` + `#4E5969`）；**侧栏菜单**对齐 Arco Menu（选中 = fill-2 药丸 + 深色白 0.9 / 浅色 primary-6 文字，实测命中；废除实心主色药丸）；**行悬停** fill-1（浅 `rgb(247,248,250)`、深 `rgba(255,255,255,.04)`）；**浮层拆分**：`--bg-popup` = bg-5（深 #373739，Message/下拉/搜索面板）、`--bg-modal` = bg-3（深 #2A2A2B，Modal，实测 `rgb(42,42,43)`）；**遮罩** `--color-mask-bg`（深 `rgba(23,23,26,.6)` / 浅 `rgba(29,33,41,.6)`，实测命中）；**深色 `--border`** 修正为 border-2（neutral-3 #484849，#333335 系 Arco 无人消费的遗留 token）；**状态徽章**改 Arco Tag 公式（-1 实色 + 透明描边，深色实测 `rgb(77,0,10)` = danger-1 原值）；**告警**透明描边 + 正文色文字；**分段控件**对齐 radio-group（fill-2 轨道 + bg-5 选中片，实测浅选中 `rgb(255,255,255)` + `rgb(22,93,255)`）；图表浮层字面量同步；守卫测试 11 → 17 项，`npm test` 1062 项全过
 - [x] P7 图表数据色全面换源 Arco（用户复核后扩展）：token 系列棕 → **orange 阶**（浅 `#D25F00`/`#FF7D00`，深 `#FF8D1F`/`#FFB357`，缓存蓝不变——冷暖成本编码保留）；缓存仪表条未命中切片 → orange-6/orange-3（浅深各自压住标签 ≥4.5:1，`themeTokens` 实测）；**新增主题化分类色板 `--data-1..8`**（blue/orange/green/purple/cyan/magenta/pinkpurple/neutral 八族 × 文字安全级，`chartTheme.js` 经 getComputedStyle 解析、node 环境回退浅色字面量；芯片文字直接用色值，16 组对比对全部 AA）；预算周期五色 → purple-6/cyan-9/orange-8/magenta-8/neutral-8（主题常量、白字 ≥6:1，`#a75a26` 特例不再需要）；限流 model-scope → purple-7；守卫测试锁定 23 个旧土色字面量不得回归（17 → 19 项）
 - [x] P8 暗色表面全面去"凹槽"（用户复核后扩展）：真实实例逐页枚举有效背景色（14 个页面 × 编译 ladder 对照），修复全部以页面底色 `--bg`（bg-1）合成卡内表面的规则——**color-mix 混底**（预算周期条/标签、范围芯片、用量标签芯片、请求元数据芯片、会话 ID、工作流节点状态、供应商分组带、表格危险态等约 30 处）底座换 `--bg-surface`，深色不再出现比卡片更暗的补丁；**直刷 `--bg` 的次级面板**改 fill 层（fill-2）：请求日志条目带（面板与激活页签改透明融合）、护栏/MCP 披露区、预算编辑器、模型明细带、Playground 角色选择/消息体/图片框、工作流容器/图标座、聊天消息泡、JSON 代码块、密钥令牌框、MCP 连接代码块、供应商状态元数据卡等；定价预览表头 = neutral-2；Models 分类页签计数药丸 = fill-3（退役 `rgba(255,255,255,.15)` 与页面底）；**控件规格**：Models 分类页签与用量图视图切换选中态 = radio-group（bg-5 面 + primary-6 文字）；**预算条**对齐 Progress（fill-3 轨道 = `.arco-progress-line-outer`，用量填充 = 纯 success-6，废除绿蓝混合）；**危险描边按钮**（`.btn-danger-outline` / `.table-action-btn-danger`）= danger-1/-2 实色对（新 token `--danger-bg-hover`，废除 20%/35% 透明混色）；**活动日历空格** = fill-2（退役 GitHub 色 `#161B22`/`#EBEDF0`）；守卫测试 19 → 25 项（新增：禁页面底合成、嵌套面板 fill 层、日历空格、Progress 解剖、radio 规格、danger -1/-2 对），`npm test` 1069 项全过；14 页真实实例复测：深色下所有背景只落在 bg ladder / fill 层 / Arco 色阶语义色三类上
+- [x] P9 预算条文字出条 + 周期填充升 level-6（用户确认后实施）：此前金额/日期文字直接压在条上，白字 ≥4.5:1 把周期填充锁死在 level-8/9 深档——浅色下按天条呈"棕"（orange-8 #A64500），用户复核时再次指出。现按 Arco Progress 原生解剖把文字移出条外（条下方新增 `.budget-bar-meta` 说明行；`.budget-bar-line` 改 grid-template-areas，`:has(.budget-bar-meta)` 才展开第三行，限流页复用的两行仪表与共享 `.budget-bar-text-*` 规则不受影响）；周期填充按主题取 level-6（紫 #722ED1/#8E51DA、青 #14C9C9/#3FD4CF、橙 #FF7D00/#FF9626、品红 #F5319D/#F756A9、custom 灰 #86909C/#929293），轨道淡染同步同色 22%；用量条填充 success-8 → success-6（`.arco-progress-is-success` 原值）；条上白字机（on-fill clip-path 双层文字）与死 token `--on-dark-fill` 删除；周期徽章文字维持文字安全级（11px 需 AA）不变；守卫测试更新进度条解剖（锁定 level-6 双主题值 + meta 行 + 预算不再输出条内文字），1069 项全过；浅/深两主题截图复核
 
 ---
 

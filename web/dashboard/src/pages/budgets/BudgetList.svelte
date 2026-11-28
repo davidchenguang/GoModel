@@ -175,31 +175,16 @@
                   class:budget-bar-fill-danger={budgetUsageRatio(item) >= 1}
                   style="width: var(--budget-progress)"
                 ></div>
-                <span class="budget-bar-text-row">
-                  <span class="budget-bar-text budget-bar-text-center">
-                    {m.budgets_spent_of({
-                      spent: formatCost(item.spent),
-                      amount: formatCost(item.amount),
-                    })}
-                  </span>
-                  <span class="budget-bar-text budget-bar-text-end">
-                    {budgetRemainingLabel(item)}
-                  </span>
+              </div>
+              <div class="budget-bar-meta">
+                <span>
+                  {m.budgets_spent_of({
+                    spent: formatCost(item.spent),
+                    amount: formatCost(item.amount),
+                  })}
                 </span>
-                <span
-                  class="budget-bar-text-row budget-bar-text-row-on-fill"
-                  aria-hidden="true"
-                >
-                  <span class="budget-bar-text budget-bar-text-center">
-                    {m.budgets_spent_of({
-                      spent: formatCost(item.spent),
-                      amount: formatCost(item.amount),
-                    })}
-                  </span>
-                  <span class="budget-bar-text budget-bar-text-end">
-                    {budgetRemainingLabel(item)}
-                  </span>
-                </span>
+                <span class="budget-bar-meta-sep">·</span>
+                <span>{budgetRemainingLabel(item)}</span>
               </div>
             </div>
           {/if}
@@ -225,36 +210,14 @@
                 )}"
                 style="width: var(--budget-progress)"
               ></div>
-              <span class="budget-bar-text-row">
-                <span
-                  class="budget-bar-text budget-bar-text-start"
-                  title={timestampTimeZoneTitle(item.period_start)}
-                >
-                  {timezone.formatTimestamp(item.period_start)}
-                </span>
-                <span class="budget-bar-text budget-bar-text-center">
-                  {budgetPeriodDurationLabel(item)}
-                </span>
-                <span
-                  class="budget-bar-text budget-bar-text-end"
-                  title={timestampTimeZoneTitle(item.period_end)}
-                >
-                  {timezone.formatTimestamp(item.period_end)}
-                </span>
+            </div>
+            <div class="budget-bar-meta">
+              <span title={timestampTimeZoneTitle(item.period_start)}>
+                {timezone.formatTimestamp(item.period_start)}
               </span>
-              <span
-                class="budget-bar-text-row budget-bar-text-row-on-fill"
-                aria-hidden="true"
-              >
-                <span class="budget-bar-text budget-bar-text-start">
-                  {timezone.formatTimestamp(item.period_start)}
-                </span>
-                <span class="budget-bar-text budget-bar-text-center">
-                  {budgetPeriodDurationLabel(item)}
-                </span>
-                <span class="budget-bar-text budget-bar-text-end">
-                  {timezone.formatTimestamp(item.period_end)}
-                </span>
+              <span class="budget-bar-meta-sep">–</span>
+              <span title={timestampTimeZoneTitle(item.period_end)}>
+                {timezone.formatTimestamp(item.period_end)}
               </span>
             </div>
           </div>
@@ -352,29 +315,4 @@
     opacity: 0.75;
   }
 
-  .budget-bar-text-row-on-fill {
-    /* The period fills are dark in both themes, so their on-fill caption is
-       always light — except the light custom-period fill, overridden to dark
-       text below alongside the themed usage/danger fills. */
-
-    color: var(--on-dark-fill);
-    clip-path: inset(0 calc(100% - var(--budget-progress, 0%)) 0 0);
-  }
-
-
-  .budget-bar-track:has(.budget-bar-fill-usage) .budget-bar-text-row-on-fill,
-  .budget-bar-track:has(.budget-bar-fill-danger) .budget-bar-text-row-on-fill {
-    color: var(--on-fill);
-  }
-
-  .budget-bar-text-start {
-    left: 8px;
-    transform: translateY(-50%);
-  }
-
-  /* budget-bar-track-period-* is composed dynamically; this must sit
-     after the base text-row rule to win the cascade. */
-  .budget-bar-track-period-custom .budget-bar-text-row-on-fill {
-    color: #3f332a;
-  }
 </style>
