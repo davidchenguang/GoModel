@@ -547,20 +547,6 @@ export function budgetPeriodClass(item) {
   }
 }
 
-export function budgetPeriodBarClass(item) {
-  return budgetPeriodClass(item).replace(
-    "budget-period-label-",
-    "budget-bar-fill-period-",
-  );
-}
-
-export function budgetPeriodTrackClass(item) {
-  return budgetPeriodClass(item).replace(
-    "budget-period-label-",
-    "budget-bar-track-period-",
-  );
-}
-
 export function budgetPeriodIcon(item) {
   const seconds = Number((item && item.period_seconds) || 0);
   switch (seconds) {

@@ -515,9 +515,12 @@ test("budget bars follow Arco's Progress anatomy", () => {
   const fill = rule(budgets, ".budget-bar-fill-usage");
   assert.equal(decl(fill, "background"), "var(--success-6)");
 
-  // P9: captions sit below the bar (Arco Progress keeps text off the fill),
-  // so the period fills take the level-6 tier per theme — the dark
-  // text-safe tiers (level-8/9) that read as brown on light cards are gone.
+  // P9: captions sit below the bar (Arco Progress keeps text off the fill).
+  // The period-elapsed fill is ONE hue for every period (Arco's Progress
+  // primary) — the period's identity lives on its pill, and a single-hue
+  // bar field keeps cross-row comparison legible. The per-period hue
+  // variants (purple/cyan/orange/pink/grey) were retired with their
+  // helper functions.
   const list = readFileSync(
     join(SRC, "pages/budgets/BudgetList.svelte"),
     "utf8",
@@ -527,20 +530,19 @@ test("budget bars follow Arco's Progress anatomy", () => {
     "budget captions ride the meta row, not the fill",
   );
   assert.ok(list.includes("budget-bar-meta"), "the caption row must exist");
-  for (const [selector, light, dark] of [
-    [".budget-bar-fill-period-monthly", "#722ed1", "#8e51da"],
-    [".budget-bar-fill-period-weekly", "#14c9c9", "#3fd4cf"],
-    [".budget-bar-fill-period-daily", "#ff7d00", "#ff9626"],
-    [".budget-bar-fill-period-hourly", "#f5319d", "#f756a9"],
-    [".budget-bar-fill-period-custom", "#86909c", "#929293"],
-  ]) {
-    assert.ok(
-      budgets.includes(`${selector} {\n  background: ${light};`),
-      `${selector} light fill`,
+  const periodFill = rule(budgets, ".budget-bar-fill-period");
+  assert.ok(periodFill, ".budget-bar-fill-period must be styled");
+  assert.equal(decl(periodFill, "background"), "var(--primary)");
+  for (const suffix of ["monthly", "weekly", "daily", "hourly", "custom"]) {
+    assert.equal(
+      rule(budgets, `.budget-bar-fill-period-${suffix}`),
+      null,
+      `.budget-bar-fill-period-${suffix} must stay deleted`,
     );
-    assert.ok(
-      budgets.includes(`[data-theme="dark"] ${selector} {\n  background: ${dark};`),
-      `${selector} dark fill`,
+    assert.equal(
+      rule(budgets, `.budget-bar-track-period-${suffix}`),
+      null,
+      `.budget-bar-track-period-${suffix} must stay deleted`,
     );
   }
 });

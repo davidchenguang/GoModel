@@ -183,79 +183,12 @@
   background: var(--danger);
 }
 
-/* Period-elapsed bar: Arco's level-6 tier (the Progress/chart fill tier),
-   per theme. The captions now sit below the bar, so the dark text-safe
-   tiers (level-8/9) that made light bars read brown are no longer needed;
-   the track keeps a 22% tint of the same hue for period identity. */
-
-.budget-bar-track-period-monthly {
-  background: color-mix(in srgb, #722ed1 22%, var(--bg-surface));
-}
-.budget-bar-fill-period-monthly {
-  background: #722ed1;
-}
-
-.budget-bar-track-period-weekly {
-  background: color-mix(in srgb, #14c9c9 22%, var(--bg-surface));
-}
-.budget-bar-fill-period-weekly {
-  background: #14c9c9;
-}
-
-.budget-bar-track-period-daily {
-  background: color-mix(in srgb, #ff7d00 22%, var(--bg-surface));
-}
-.budget-bar-fill-period-daily {
-  background: #ff7d00;
-}
-
-.budget-bar-track-period-hourly {
-  background: color-mix(in srgb, #f5319d 22%, var(--bg-surface));
-}
-.budget-bar-fill-period-hourly {
-  background: #f5319d;
-}
-
-.budget-bar-track-period-custom {
-  background: color-mix(in srgb, #86909c 22%, var(--bg-surface));
-}
-.budget-bar-fill-period-custom {
-  background: #86909c;
-}
-
-[data-theme="dark"] .budget-bar-track-period-monthly {
-  background: color-mix(in srgb, #8e51da 22%, var(--bg-surface));
-}
-[data-theme="dark"] .budget-bar-fill-period-monthly {
-  background: #8e51da;
-}
-
-[data-theme="dark"] .budget-bar-track-period-weekly {
-  background: color-mix(in srgb, #3fd4cf 22%, var(--bg-surface));
-}
-[data-theme="dark"] .budget-bar-fill-period-weekly {
-  background: #3fd4cf;
-}
-
-[data-theme="dark"] .budget-bar-track-period-daily {
-  background: color-mix(in srgb, #ff9626 22%, var(--bg-surface));
-}
-[data-theme="dark"] .budget-bar-fill-period-daily {
-  background: #ff9626;
-}
-
-[data-theme="dark"] .budget-bar-track-period-hourly {
-  background: color-mix(in srgb, #f756a9 22%, var(--bg-surface));
-}
-[data-theme="dark"] .budget-bar-fill-period-hourly {
-  background: #f756a9;
-}
-
-[data-theme="dark"] .budget-bar-track-period-custom {
-  background: color-mix(in srgb, #929293 22%, var(--bg-surface));
-}
-[data-theme="dark"] .budget-bar-fill-period-custom {
-  background: #929293;
+/* Period-elapsed bar: Arco's Progress line — a primary-6 fill on the
+   shared fill-3 track the base rule already paints. The period's identity
+   (hue + icon) lives on the period pill alone; the bars form one
+   single-hue field so usage outliers read at a glance across rows. */
+.budget-bar-fill-period {
+  background: var(--primary);
 }
 
 /* In-bar captions (shared with the rate-limit inspector's meters). */

@@ -13,14 +13,12 @@
     budgetBilledOnProviderCost,
     budgetCostBasis,
     budgetKey,
-    budgetPeriodBarClass,
     budgetPeriodClass,
     budgetPeriodDurationLabel,
     budgetPeriodIcon,
     budgetPeriodLabel,
     budgetPeriodPercent,
     budgetPeriodPercentLabel,
-    budgetPeriodTrackClass,
     budgetProjectedOver,
     budgetProjectedSpend,
     budgetRemainingLabel,
@@ -196,7 +194,7 @@
               >
             </div>
             <div
-              class="budget-bar-track {budgetPeriodTrackClass(item)}"
+              class="budget-bar-track"
               role="progressbar"
               aria-label={m.budgets_period_elapsed()}
               aria-valuemin="0"
@@ -205,9 +203,7 @@
               style="--budget-progress: {budgetPeriodPercent(item)}%"
             >
               <div
-                class="budget-bar-fill budget-bar-fill-period {budgetPeriodBarClass(
-                  item,
-                )}"
+                class="budget-bar-fill budget-bar-fill-period"
                 style="width: var(--budget-progress)"
               ></div>
             </div>

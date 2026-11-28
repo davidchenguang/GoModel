@@ -16,13 +16,11 @@ import {
   budgetInputUserPath,
   budgetKey,
   budgetOverrideDialogMessage,
-  budgetPeriodBarClass,
   budgetPeriodClass,
   budgetPeriodDurationLabel,
   budgetPeriodFromSeconds,
   budgetPeriodIcon,
   budgetPeriodLabel,
-  budgetPeriodTrackClass,
   budgetProjectedOver,
   budgetProjectedSpend,
   budgetPutBody,
@@ -459,14 +457,6 @@ test("budget period label, classes, icon, and duration distinguish standard and 
     const item = { period_seconds: seconds };
     assert.equal(budgetPeriodLabel(item), label);
     assert.equal(budgetPeriodClass(item), "budget-period-label-" + suffix);
-    assert.equal(
-      budgetPeriodBarClass(item),
-      "budget-bar-fill-period-" + suffix,
-    );
-    assert.equal(
-      budgetPeriodTrackClass(item),
-      "budget-bar-track-period-" + suffix,
-    );
     assert.equal(budgetPeriodIcon(item), icon);
     assert.equal(budgetPeriodDurationLabel(item), duration);
   }
@@ -478,14 +468,6 @@ test("budget period label, classes, icon, and duration distinguish standard and 
   assert.equal(
     budgetPeriodClass({ period_seconds: 7200 }),
     "budget-period-label-custom",
-  );
-  assert.equal(
-    budgetPeriodBarClass({ period_seconds: 7200 }),
-    "budget-bar-fill-period-custom",
-  );
-  assert.equal(
-    budgetPeriodTrackClass({ period_seconds: 7200 }),
-    "budget-bar-track-period-custom",
   );
   assert.equal(budgetPeriodIcon({ period_seconds: 7200 }), Settings2);
   assert.equal(
